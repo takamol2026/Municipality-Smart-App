@@ -35,6 +35,7 @@ class DatabaseSeeder extends Seeder
             SafaeiCategorySeeder::class,
             SafaeiSeeder::class,
             ComplaintSeeder::class,
+            ParticipationSeeder::class,
             SuggestionSeeder::class,
             SocialLinkSeeder::class,
             LicenseOnlineServiceSeeder::class,

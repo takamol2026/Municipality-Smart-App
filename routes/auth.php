@@ -14,6 +14,7 @@ use App\Http\Controllers\HistoricalAttractionController;
 use App\Http\Controllers\LicenseOnlineServiceController;
 use App\Http\Controllers\MapCategoryController;
 use App\Http\Controllers\MapLocationController;
+use App\Http\Controllers\ParticipationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectCategoryController;
 use App\Http\Controllers\ProjectController;
@@ -186,6 +187,10 @@ Route::middleware('auth')->group(function () {
     Route::get('complaints', [ComplaintController::class, 'index'])->name('complaints.index');
     Route::get('complaints/{complaint}/image', [ComplaintController::class, 'downloadImage'])->name('complaints.image');
     Route::put('complaints/{complaint}', [ComplaintController::class, 'update'])->name('complaints.update');
+
+    Route::get('participations', [ParticipationController::class, 'index'])->name('participations.index');
+    Route::get('participations/{participation}/image', [ParticipationController::class, 'downloadImage'])->name('participations.image');
+    Route::put('participations/{participation}', [ParticipationController::class, 'update'])->name('participations.update');
 
     Route::get('suggestions', [SuggestionController::class, 'index'])->name('suggestions.index');
     Route::get('suggestions/{suggestion}/image', [SuggestionController::class, 'downloadImage'])->name('suggestions.image');

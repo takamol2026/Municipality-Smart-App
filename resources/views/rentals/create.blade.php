@@ -54,6 +54,23 @@
 
                                 <div class="row mb-3">
                                     <div class="col-lg-2">
+                                        <label class="form-label">{{ __('rentals.type') }} <span class="text-danger">*</span></label>
+                                    </div>
+                                    <div class="col-lg-10">
+                                        @foreach (\App\Enums\RentalGrade::cases() as $grade)
+                                            <div class="form-check form-check-inline">
+                                                <input class="form-check-input @error('type') is-invalid @enderror" type="radio" name="type" id="type_{{ $grade->value }}" value="{{ $grade->value }}" @checked(old('type', \App\Enums\RentalGrade::Normal->value) === $grade->value)>
+                                                <label class="form-check-label" for="type_{{ $grade->value }}">{{ $grade->label() }}</label>
+                                            </div>
+                                        @endforeach
+                                        @error('type')
+                                            <div class="text-danger small d-block mt-1">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-lg-2">
                                         <label for="rental_category_id" class="form-label">{{ __('common.category') }} <span class="text-danger">*</span></label>
                                     </div>
                                     <div class="col-lg-10">
@@ -112,28 +129,6 @@
                                         @error('address')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
-                                    </div>
-                                </div>
-
-                                <div class="row mb-3">
-                                    <div class="col-lg-2">
-                                        <label class="form-label">{{ __('rentals.coordinates') }}</label>
-                                    </div>
-                                    <div class="col-lg-10">
-                                        <div class="row g-2">
-                                            <div class="col-md-6">
-                                                <input type="number" name="latitude" id="latitude" aria-label="{{ __('rentals.latitude') }}" class="form-control @error('latitude') is-invalid @enderror" value="{{ old('latitude') }}" placeholder="{{ __('rentals.latitude_placeholder') }}" step="0.00000001" min="-90" max="90">
-                                                @error('latitude')
-                                                    <div class="invalid-feedback">{{ $message }}</div>
-                                                @enderror
-                                            </div>
-                                            <div class="col-md-6">
-                                                <input type="number" name="longitude" id="longitude" aria-label="{{ __('rentals.longitude') }}" class="form-control @error('longitude') is-invalid @enderror" value="{{ old('longitude') }}" placeholder="{{ __('rentals.longitude_placeholder') }}" step="0.00000001" min="-180" max="180">
-                                                @error('longitude')
-                                                    <div class="invalid-feedback">{{ $message }}</div>
-                                                @enderror
-                                            </div>
-                                        </div>
                                     </div>
                                 </div>
 

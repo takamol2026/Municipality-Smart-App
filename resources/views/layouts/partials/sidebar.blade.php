@@ -246,36 +246,15 @@
                     </div>
                 </li>
 
-                {{-- صفایی --}}
-                @php $safaeiOpen = $groupActive(['safaei', 'safaei-categories']); @endphp
-                <li class="nav-item">
-                    <a href="#sidebarSafaei" class="nav-link menu-link {{ $safaeiOpen ? '' : 'collapsed' }}"
-                       data-bs-toggle="collapse" role="button"
-                       aria-expanded="{{ $safaeiOpen ? 'true' : 'false' }}"
-                       aria-controls="sidebarSafaei">
-                        <i class="bx bx-folder"></i> <span>{{ __('sidebar.safaei') }}</span>
-                    </a>
-                    <div class="collapse menu-dropdown {{ $safaeiOpen ? 'show' : '' }}" id="sidebarSafaei">
-                        <ul class="nav nav-sm flex-column">
-                            <li class="nav-item">
-                                <a href="{{ route('safaei.create') }}" class="nav-link {{ request()->routeIs('safaei.create') ? 'active' : '' }}">{{ __('sidebar.files_create') }}</a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="{{ route('safaei.index') }}" class="nav-link {{ request()->routeIs('safaei.index') ? 'active' : '' }}">{{ __('sidebar.files_list') }}</a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="{{ route('safaei-categories.create') }}" class="nav-link {{ request()->routeIs('safaei-categories.create') ? 'active' : '' }}">{{ __('sidebar.categories_create') }}</a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="{{ route('safaei-categories.index') }}" class="nav-link {{ request()->routeIs('safaei-categories.index') ? 'active' : '' }}">{{ __('sidebar.categories') }}</a>
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-
                 <li class="nav-item">
                     <a href="{{ route('complaints.index') }}" class="nav-link menu-link {{ request()->routeIs('complaints.index') ? 'active' : '' }}">
                         <i class="bx bx-message-error"></i> <span>{{ __('sidebar.complaints') }}</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="{{ route('participations.index') }}" class="nav-link menu-link {{ request()->routeIs('participations.index') ? 'active' : '' }}">
+                        <i class="bx bx-group"></i> <span>{{ __('sidebar.participations') }}</span>
                     </a>
                 </li>
 

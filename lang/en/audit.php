@@ -63,6 +63,7 @@ return [
         'SafaeiCategory' => 'Sanitation category',
         'SafaeiPhoto' => 'Sanitation photo',
         'Complaint' => 'Complaint',
+        'Participation' => 'Public participation',
         'Suggestion' => 'Suggestion',
         'SocialLink' => 'Social network',
         'LicenseOnlineService' => 'License and online form',

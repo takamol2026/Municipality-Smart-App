@@ -33,6 +33,7 @@ return [
     'files_list' => 'د فایلونو لیست',
     'files_create' => 'فایل اضافه کړئ',
     'complaints' => 'شکایتونه',
+    'participations' => 'ولسي ګډون',
     'suggestions' => 'وړاندیزونه',
     'social_links' => 'ټولنیزې شبکې',
     'social_links_list' => 'د لینکونو لیست',

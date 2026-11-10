@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Enums\RentalGrade;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -42,6 +43,8 @@ class RentalController extends ApiController
             'slug' => $rental->slug,
             'description' => $rental->description,
             'address' => $rental->address,
+            'type' => $rental->type,
+            'type_label' => RentalGrade::tryFrom((string) $rental->type)?->label(),
             'latitude' => $rental->latitude,
             'longitude' => $rental->longitude,
             'rental_price' => $rental->rental_price === null ? null : (int) $rental->rental_price,

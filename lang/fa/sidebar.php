@@ -33,6 +33,7 @@ return [
     'files_list' => 'لیست فایل‌ها',
     'files_create' => 'افزودن فایل',
     'complaints' => 'شکایت‌ها',
+    'participations' => 'مشارکت مردمی',
     'suggestions' => 'پیشنهادات',
     'social_links' => 'شبکه‌های اجتماعی',
     'social_links_list' => 'لیست لینک‌ها',

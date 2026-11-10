@@ -11,6 +11,12 @@ return [
     'period' => 'Rental period',
     'duration' => 'Duration',
     'period_placeholder' => 'Rental period (days)',
+    'type' => 'Type',
+    'grades' => [
+        'excellent' => 'Excellent',
+        'average' => 'Average',
+        'normal' => 'Normal',
+    ],
     'coordinates' => 'Coordinates',
     'latitude' => 'Latitude',
     'longitude' => 'Longitude',

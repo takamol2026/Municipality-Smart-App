@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\Language;
 use App\Enums\RecordStatus;
+use App\Enums\RentalGrade;
 use App\Http\Requests\RentalStoreValidation;
 use App\Http\Requests\RentalUpdateValidation;
 use App\Models\Rental;
@@ -52,6 +53,7 @@ class RentalController extends Controller
         $validated['slug'] = $validated['slug'] ?: Str::slug($validated['name']);
         $validated['sort_order'] = $validated['sort_order'] ?? 0;
         $validated['lang'] = Language::from($validated['lang']);
+        $validated['type'] = RentalGrade::from($validated['type']);
         $validated['status'] = RecordStatus::from($validated['status']);
         $validated['user_id'] = $request->user()->id;
 
@@ -81,6 +83,7 @@ class RentalController extends Controller
         $validated['slug'] = $validated['slug'] ?: Str::slug($validated['name']);
         $validated['sort_order'] = $validated['sort_order'] ?? 0;
         $validated['lang'] = Language::from($validated['lang']);
+        $validated['type'] = RentalGrade::from($validated['type']);
         $validated['status'] = RecordStatus::from($validated['status']);
 
         if ($request->hasFile('image')) {

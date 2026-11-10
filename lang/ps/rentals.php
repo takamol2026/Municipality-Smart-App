@@ -11,6 +11,12 @@ return [
     'period' => 'د کرایې موده',
     'duration' => 'موده',
     'period_placeholder' => 'د کرایې موده (ورځې)',
+    'type' => 'ډول',
+    'grades' => [
+        'excellent' => 'عالي',
+        'average' => 'منځنی',
+        'normal' => 'عادي',
+    ],
     'coordinates' => 'مختصات',
     'latitude' => 'عرض البلد',
     'longitude' => 'طول البلد',

@@ -63,6 +63,7 @@ return [
         'SafaeiCategory' => 'دسته‌بندی صفایی',
         'SafaeiPhoto' => 'تصویر صفایی',
         'Complaint' => 'شکایت',
+        'Participation' => 'مشارکت مردمی',
         'Suggestion' => 'پیشنهاد',
         'SocialLink' => 'شبکه اجتماعی',
         'LicenseOnlineService' => 'درخواست جواز و فرم آنلاین',

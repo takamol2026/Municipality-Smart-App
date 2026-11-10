@@ -33,6 +33,7 @@ return [
     'files_list' => 'File list',
     'files_create' => 'Add file',
     'complaints' => 'Complaints',
+    'participations' => 'Public participation',
     'suggestions' => 'Suggestions',
     'social_links' => 'Social networks',
     'social_links_list' => 'Link list',

@@ -63,6 +63,7 @@ return [
         'SafaeiCategory' => 'د صفایي کټګوري',
         'SafaeiPhoto' => 'د صفایي انځور',
         'Complaint' => 'شکایت',
+        'Participation' => 'ولسي ګډون',
         'Suggestion' => 'وړاندیز',
         'SocialLink' => 'ټولنیزه شبکه',
         'LicenseOnlineService' => 'د جواز غوښتنه او آنلاین فورم',

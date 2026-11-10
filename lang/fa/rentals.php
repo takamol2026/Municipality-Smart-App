@@ -11,6 +11,12 @@ return [
     'period' => 'مدت اجاره',
     'duration' => 'مدت',
     'period_placeholder' => 'مدت اجاره (روز)',
+    'type' => 'نوعیت',
+    'grades' => [
+        'excellent' => 'عالی',
+        'average' => 'متوسط',
+        'normal' => 'عادی',
+    ],
     'coordinates' => 'مختصات',
     'latitude' => 'عرض جغرافیایی',
     'longitude' => 'طول جغرافیایی',

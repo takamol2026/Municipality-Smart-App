@@ -6,6 +6,7 @@ use App\Enums\AuditAction;
 use App\Enums\ComplaintStatus;
 use App\Enums\Language;
 use App\Enums\LicenseOnlineServiceType;
+use App\Enums\ParticipationStatus;
 use App\Enums\PublishStatus;
 use App\Enums\SuggestionStatus;
 use Illuminate\Database\Eloquent\Model;
@@ -70,6 +71,7 @@ class AuditLog extends Model
             SafaeiCategory::class,
             SafaeiPhoto::class,
             Complaint::class,
+            Participation::class,
             Suggestion::class,
             SocialLink::class,
             LicenseOnlineService::class,
@@ -149,7 +151,7 @@ class AuditLog extends Model
                 return __('common.inactive');
             }
 
-            foreach ([ComplaintStatus::class, SuggestionStatus::class, PublishStatus::class] as $enum) {
+            foreach ([ParticipationStatus::class, ComplaintStatus::class, SuggestionStatus::class, PublishStatus::class] as $enum) {
                 $case = $enum::tryFrom($string);
 
                 if ($case !== null) {

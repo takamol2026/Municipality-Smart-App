@@ -10,6 +10,7 @@ require __DIR__.'/api/map-locations.php';
 require __DIR__.'/api/rentals.php';
 require __DIR__.'/api/safaei.php';
 require __DIR__.'/api/complaints.php';
+require __DIR__.'/api/participations.php';
 require __DIR__.'/api/suggestions.php';
 require __DIR__.'/api/social-links.php';
 require __DIR__.'/api/license-online-services.php';
