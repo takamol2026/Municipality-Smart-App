@@ -16,19 +16,33 @@ class UrbanServiceSeeder extends Seeder
     public function run(): void
     {
         $userId = $this->adminId();
-        $categories = UrbanServiceCategory::query()->where('slug', 'like', 'urban-category-%')->pluck('id', 'slug');
+        $categories = UrbanServiceCategory::query()
+            ->where('slug', 'like', 'urban-category-%')
+            ->orderBy('sort_order')
+            ->get();
 
-        for ($i = 1; $i <= $this->seedCount(); $i++) {
-            $this->upsert(UrbanService::class, ['slug' => "urban-service-{$i}"], [
-                'urban_service_category_id' => $categories["urban-category-{$i}"],
-                'name' => "خدمت شهری {$i}",
-                'lang' => Language::All,
-                'short_description' => "خلاصه خدمت شهری {$i}.",
-                'description' => "شرح کامل خدمت شهری شماره {$i} در شاروالی هرات.",
+        $slugs = [];
+
+        foreach ($categories as $index => $category) {
+            $number = $index + 1;
+            $slug = "urban-service-{$number}";
+            $slugs[] = $slug;
+
+            $this->upsert(UrbanService::class, ['slug' => $slug], [
+                'urban_service_category_id' => $category->id,
+                'name' => $category->name,
+                'lang' => Language::Dari,
+                'short_description' => $category->description,
+                'description' => $category->description,
                 'status' => RecordStatus::Active,
-                'sort_order' => $i,
+                'sort_order' => $number,
                 'user_id' => $userId,
             ]);
         }
+
+        UrbanService::query()
+            ->where('slug', 'like', 'urban-service-%')
+            ->when($slugs !== [], fn ($query) => $query->whereNotIn('slug', $slugs))
+            ->delete();
     }
 }

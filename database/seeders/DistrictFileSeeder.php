@@ -13,15 +13,20 @@ class DistrictFileSeeder extends Seeder
 
     public function run(): void
     {
-        $districts = District::query()->where('slug', 'like', 'district-%')->pluck('id', 'slug');
+        $districts = District::query()
+            ->where('slug', 'like', 'district-%')
+            ->orderBy('sort_order')
+            ->get(['id', 'slug']);
 
-        for ($i = 1; $i <= $this->seedCount(); $i++) {
-            $location = "districts/files/district-{$i}.pdf";
-
+        foreach ($districts as $district) {
             $this->upsert(DistrictFile::class, [
-                'district_id' => $districts["district-{$i}"],
-                'location' => $location,
+                'district_id' => $district->id,
+                'location' => "districts/files/{$district->slug}.pdf",
             ], []);
         }
+
+        DistrictFile::query()
+            ->whereNotIn('district_id', $districts->pluck('id'))
+            ->delete();
     }
 }
