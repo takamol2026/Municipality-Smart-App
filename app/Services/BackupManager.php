@@ -94,7 +94,7 @@ class BackupManager
             $backups[] = [
                 'name' => $name,
                 'bytes' => (int) filesize($path),
-                'created_at' => $manifest['created_at'] ?? date('Y-m-d H:i:s', (int) filemtime($path)),
+                'created_at' => $this->kabulClock($manifest['created_at'] ?? date('Y-m-d H:i:s', (int) filemtime($path))),
                 'created_by' => $manifest['created_by'] ?? null,
                 'total_rows' => $manifest['total_rows'] ?? null,
                 'table_count' => $manifest['table_count'] ?? null,
@@ -121,6 +121,8 @@ class BackupManager
         if ($manifest === []) {
             throw new RuntimeException(__('backups.invalid'));
         }
+
+        $manifest['created_at'] = $this->kabulClock($manifest['created_at'] ?? null);
 
         return array_merge($manifest, [
             'name' => $name,
@@ -842,7 +844,7 @@ class BackupManager
 
     private function filename(string $prefix, ?\DateTimeInterface $namedAt = null): string
     {
-        $moment = $namedAt ? \Illuminate\Support\Carbon::parse($namedAt)->timezone('Asia/Kabul') : now();
+        $moment = \Illuminate\Support\Carbon::parse($namedAt ?? now())->timezone('Asia/Kabul');
         $base = $prefix.'-'.$moment->format('Ymd-His');
         $name = $base.'.zip';
         $suffix = 2;
@@ -853,6 +855,15 @@ class BackupManager
         }
 
         return $name;
+    }
+
+    private function kabulClock(mixed $value): ?string
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+
+        return \Illuminate\Support\Carbon::parse($value)->timezone('Asia/Kabul')->format('Y-m-d H:i:s');
     }
 
     private function validName(string $name): bool
