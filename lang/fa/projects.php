@@ -19,6 +19,7 @@ return [
     'cancelled' => 'کنسل شده ها',
     'benefits' => 'مزایا',
     'benefits_placeholder' => 'مزایای پروژه را وارد کنید',
+    'image' => 'پوستر',
     'delete_confirm' => 'این پروژه حذف شود؟',
     'categories_list' => 'لیست دسته‌بندی پروژه‌ها',
     'categories_create' => 'افزودن دسته‌بندی پروژه',

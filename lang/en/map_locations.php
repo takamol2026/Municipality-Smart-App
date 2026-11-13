@@ -13,6 +13,7 @@ return [
     'longitude' => 'Longitude',
     'latitude_placeholder' => 'Latitude, example: 34.3529',
     'longitude_placeholder' => 'Longitude, example: 62.2040',
+    'image' => 'Poster',
     'delete_confirm' => 'Delete this location?',
     'categories_list' => 'Map categories',
     'categories_create' => 'Add map category',

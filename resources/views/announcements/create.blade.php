@@ -157,12 +157,12 @@
 
                                 <div class="row mb-3">
                                     <div class="col-lg-2">
-                                        <label class="form-label">{{ __('announcements.image_attachment') }}</label>
+                                        <label class="form-label">{{ __('announcements.image') }} / {{ __('announcements.attachment') }}</label>
                                     </div>
                                     <div class="col-lg-10">
                                         <div class="row g-2">
                                             <div class="col-md-6">
-                                                <input type="file" name="image" id="image" aria-label="{{ __('common.image') }}" class="form-control @error('image') is-invalid @enderror" accept="image/*">
+                                                <input type="file" name="image" id="image" aria-label="{{ __('announcements.image') }}" class="form-control @error('image') is-invalid @enderror" accept="image/*">
                                                 @error('image')
                                                     <div class="invalid-feedback">{{ $message }}</div>
                                                 @enderror

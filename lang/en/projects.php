@@ -19,6 +19,7 @@ return [
     'cancelled' => 'Cancelled',
     'benefits' => 'Benefits',
     'benefits_placeholder' => 'Enter the project benefits',
+    'image' => 'Poster',
     'delete_confirm' => 'Delete this project?',
     'categories_list' => 'Project categories',
     'categories_create' => 'Add project category',

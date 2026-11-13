@@ -14,6 +14,7 @@ return [
         'license_request' => 'License requests',
         'online_form' => 'Online forms access',
     ],
+    'image' => 'Poster',
     'attachments' => 'Files',
     'attachments_hint' => 'Allowed formats: PDF, DOC, DOCX, XLS, XLSX and images. Up to :count files, :size KB each.',
     'image_hint' => 'Allowed formats: JPG, PNG, GIF and WEBP. Maximum size :size KB. The image is resized and compressed after upload.',

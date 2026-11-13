@@ -15,6 +15,7 @@ return [
     'biography_placeholder' => 'بشپړ ژوندلیک وليکئ',
     'education' => 'زده‌کړې',
     'education_placeholder' => 'زده‌کړې وليکئ',
+    'image' => 'پوسټر',
     'works' => 'آثار',
     'works_placeholder' => 'آثار وليکئ',
     'delete_confirm' => 'دا عالم ړنګ شي؟',

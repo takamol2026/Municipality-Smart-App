@@ -12,6 +12,7 @@ return [
     'expire_date' => 'د پای نیټه',
     'content' => 'منځپانګه',
     'content_placeholder' => 'منځپانګه وليکئ',
+    'image' => 'پوسټر',
     'image_attachment' => 'انځور / ضمیمه',
     'attachment' => 'ضمیمه',
     'download_attachment' => 'ضمیمه ډاونلوډ کړئ',

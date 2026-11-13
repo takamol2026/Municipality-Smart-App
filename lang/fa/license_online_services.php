@@ -14,6 +14,7 @@ return [
         'license_request' => 'درخواست جوازها',
         'online_form' => 'دسترسی به فرم‌های آنلاین',
     ],
+    'image' => 'پوستر',
     'attachments' => 'فایل‌ها',
     'attachments_hint' => 'فرمت‌های مجاز: PDF، DOC، DOCX، XLS، XLSX و تصاویر. حداکثر :count فایل و حجم هر فایل تا :size کیلوبایت.',
     'image_hint' => 'فرمت‌های مجاز: JPG، PNG، GIF و WEBP. حداکثر حجم :size کیلوبایت. تصویر پس از آپلود به‌صورت خودکار کوچک و فشرده می‌شود.',

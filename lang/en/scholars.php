@@ -15,6 +15,7 @@ return [
     'biography_placeholder' => 'Enter the full biography',
     'education' => 'Education',
     'education_placeholder' => 'Enter the education',
+    'image' => 'Poster',
     'works' => 'Works',
     'works_placeholder' => 'Enter the works',
     'delete_confirm' => 'Delete this scholar?',

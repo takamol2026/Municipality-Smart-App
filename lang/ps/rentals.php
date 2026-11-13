@@ -23,6 +23,7 @@ return [
     'latitude_placeholder' => 'عرض البلد، بېلګه: 34.3529',
     'longitude_placeholder' => 'طول البلد، بېلګه: 62.2040',
     'days' => ':count ورځې',
+    'image' => 'پوسټر',
     'delete_confirm' => 'دا د کرایې توکی ړنګ شي؟',
     'categories_list' => 'د کرایې د کټګورۍ لیست',
     'categories_create' => 'د کرایې کټګوري اضافه کړئ',

@@ -23,6 +23,7 @@ return [
     'latitude_placeholder' => 'عرض جغرافیایی، مثال: 34.3529',
     'longitude_placeholder' => 'طول جغرافیایی، مثال: 62.2040',
     'days' => ':count روز',
+    'image' => 'پوستر',
     'delete_confirm' => 'این مورد اجاره حذف شود؟',
     'categories_list' => 'لیست دسته‌بندی اجاره',
     'categories_create' => 'افزودن دسته‌بندی اجاره',

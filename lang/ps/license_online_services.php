@@ -14,6 +14,7 @@ return [
         'license_request' => 'د جواز غوښتنې',
         'online_form' => 'آنلاین فورمو ته لاسرسی',
     ],
+    'image' => 'پوسټر',
     'attachments' => 'فایلونه',
     'attachments_hint' => 'اجازه لرونکي بڼې: PDF، DOC، DOCX، XLS، XLSX او انځورونه. تر :count فایلونو او هر فایل تر :size کیلوبایټه.',
     'image_hint' => 'اجازه لرونکي بڼې: JPG، PNG، GIF او WEBP. اعظمي حجم :size کیلوبایټه. انځور د پورته کولو وروسته کوچنی او فشرده کېږي.',

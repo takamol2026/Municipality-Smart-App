@@ -13,6 +13,7 @@ return [
     'longitude' => 'طول البلد',
     'latitude_placeholder' => 'عرض البلد، بېلګه: 34.3529',
     'longitude_placeholder' => 'طول البلد، بېلګه: 62.2040',
+    'image' => 'پوسټر',
     'delete_confirm' => 'دا ځای ړنګ شي؟',
     'categories_list' => 'د نقشې د کټګورۍ لیست',
     'categories_create' => 'د نقشې کټګوري اضافه کړئ',

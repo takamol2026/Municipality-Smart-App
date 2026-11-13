@@ -12,6 +12,7 @@ return [
     'expire_date' => 'Expiry date',
     'content' => 'Content',
     'content_placeholder' => 'Enter the content',
+    'image' => 'Poster',
     'image_attachment' => 'Image / attachment',
     'attachment' => 'Attachment',
     'download_attachment' => 'Download attachment',

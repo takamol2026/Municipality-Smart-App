@@ -164,7 +164,7 @@
 
                                 <div class="row mb-3">
                                     <div class="col-lg-2">
-                                        <label for="image" class="form-label">{{ __('common.image') }}</label>
+                                        <label for="image" class="form-label">{{ __('scholars.image') }}</label>
                                     </div>
                                     <div class="col-lg-10">
                                         <input type="file" name="image" id="image" class="form-control @error('image') is-invalid @enderror" accept="image/*">

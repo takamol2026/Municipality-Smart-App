@@ -12,6 +12,7 @@ return [
     'expire_date' => 'تاریخ انقضا',
     'content' => 'محتوا',
     'content_placeholder' => 'محتوا را وارد کنید',
+    'image' => 'پوستر',
     'image_attachment' => 'تصویر / پیوست',
     'attachment' => 'پیوست',
     'download_attachment' => 'دانلود پیوست',

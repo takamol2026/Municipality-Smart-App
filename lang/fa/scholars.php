@@ -15,6 +15,7 @@ return [
     'biography_placeholder' => 'بیوگرافی کامل را وارد کنید',
     'education' => 'تحصیلات',
     'education_placeholder' => 'تحصیلات را وارد کنید',
+    'image' => 'پوستر',
     'works' => 'آثار',
     'works_placeholder' => 'آثار را وارد کنید',
     'delete_confirm' => 'این عالم حذف شود؟',

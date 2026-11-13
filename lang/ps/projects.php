@@ -19,6 +19,7 @@ return [
     'cancelled' => 'لغوه شوي',
     'benefits' => 'ګټې',
     'benefits_placeholder' => 'د پروژې ګټې وليکئ',
+    'image' => 'پوسټر',
     'delete_confirm' => 'دا پروژه ړنګه شي؟',
     'categories_list' => 'د پروژو د کټګورۍ لیست',
     'categories_create' => 'د پروژې کټګوري اضافه کړئ',

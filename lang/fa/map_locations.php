@@ -13,6 +13,7 @@ return [
     'longitude' => 'طول جغرافیایی',
     'latitude_placeholder' => 'عرض جغرافیایی، مثال: 34.3529',
     'longitude_placeholder' => 'طول جغرافیایی، مثال: 62.2040',
+    'image' => 'پوستر',
     'delete_confirm' => 'این مکان حذف شود؟',
     'categories_list' => 'لیست دسته‌بندی موقعیت‌ها / آدرس‌ها',
     'categories_create' => 'افزودن دسته‌بندی موقعیت‌ها / آدرس‌ها',

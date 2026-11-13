@@ -23,6 +23,7 @@ return [
     'latitude_placeholder' => 'Latitude, example: 34.3529',
     'longitude_placeholder' => 'Longitude, example: 62.2040',
     'days' => ':count days',
+    'image' => 'Poster',
     'delete_confirm' => 'Delete this rental?',
     'categories_list' => 'Rental categories',
     'categories_create' => 'Add rental category',

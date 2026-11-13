@@ -19,7 +19,7 @@
                 <div class="card-body">
                     <form action="{{ route('license-online-services.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
-                        @include('license-online-services.partials.fields', ['submitLabel' => __('common.save')])
+                        @include('license-online-services.partials.fields', ['submitLabel' => __('common.save'), 'imageLabel' => __('license_online_services.image')])
                     </form>
                 </div>
             </div>
