@@ -12,6 +12,7 @@ enum SocialNetwork: string
     case WhatsApp = 'whatsapp';
     case LinkedIn = 'linkedin';
     case TikTok = 'tiktok';
+    case Website = 'website';
 
     public function label(): string
     {

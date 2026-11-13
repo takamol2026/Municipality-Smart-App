@@ -23,5 +23,6 @@ return [
         'whatsapp' => 'واټساپ',
         'linkedin' => 'لینکډین',
         'tiktok' => 'ټیک ټاک',
+        'website' => 'ویب سایټ',
     ],
 ];
