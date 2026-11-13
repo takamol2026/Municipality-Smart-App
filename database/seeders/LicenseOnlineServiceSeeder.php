@@ -17,66 +17,106 @@ class LicenseOnlineServiceSeeder extends Seeder
     public function run(): void
     {
         $userId = $this->adminId();
-        $languages = [Language::Dari, Language::Pashto, Language::English, Language::All];
+        $services = $this->services();
+        $ids = [];
 
-        $licenses = [
-            'جواز ساختمانی',
-            'جواز تجارت',
-            'جواز فعالیت صحی',
-            'جواز رستورانت',
-            'جواز تبلیغات',
-            'جواز حفریات',
-            'جواز کارگاه',
-            'جواز حمل‌ونقل',
-        ];
+        foreach ($services as $index => $service) {
+            $number = $index + 1;
 
-        $forms = [
-            'فورم درخواست جواز سیر',
-            'فورم ثبت ملکیت',
-            'فورم شکایت شهری',
-            'فورم تمدید جواز',
-            'فورم تغییر نقشه',
-            'فورم درخواست نوسازی',
-            'فورم پرداخت محصول',
-            'فورم معلومات عمومی',
-        ];
-
-        for ($i = 1; $i <= 100; $i++) {
-            $isLicense = $i % 2 === 1;
-            $title = $isLicense
-                ? $licenses[($i - 1) % count($licenses)]
-                : $forms[($i - 1) % count($forms)];
-
-            $service = $this->upsert(LicenseOnlineService::class, [
-                'name' => "{$title} {$i}",
+            $record = $this->upsert(LicenseOnlineService::class, [
+                'name' => $service['name'],
             ], [
-                'type' => $isLicense ? LicenseOnlineServiceType::LicenseRequest : LicenseOnlineServiceType::OnlineForm,
-                'lang' => $languages[($i - 1) % count($languages)],
-                'description' => "توضیحات {$title} شماره {$i}.\nاین مورد برای راهنمایی مراجعه‌کنندگان شاروالی هرات ثبت شده است.",
-                'status' => $i % 10 === 0 ? RecordStatus::Inactive : RecordStatus::Active,
-                'sort_order' => $i,
+                'type' => $service['type'],
+                'lang' => Language::Dari,
+                'description' => $service['description'],
+                'status' => RecordStatus::Active,
+                'sort_order' => $number,
                 'user_id' => $userId,
             ]);
 
-            $this->upsert(LicenseOnlineServiceFile::class, [
-                'license_online_service_id' => $service->id,
-                'file_path' => "license-online-services/files/item-{$i}.pdf",
-            ], [
-                'file_name' => $isLicense ? "جواز-{$i}.pdf" : "فورم-{$i}.pdf",
-                'file_type' => 'application/pdf',
-                'file_size' => 120000 + ($i * 1024),
-            ]);
+            $ids[] = $record->id;
 
-            if ($i % 3 === 0) {
-                $this->upsert(LicenseOnlineServiceFile::class, [
-                    'license_online_service_id' => $service->id,
-                    'file_path' => "license-online-services/files/item-{$i}-guide.docx",
-                ], [
-                    'file_name' => "رهنما-{$i}.docx",
-                    'file_type' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-                    'file_size' => 80000 + ($i * 512),
-                ]);
-            }
+            $this->upsert(LicenseOnlineServiceFile::class, [
+                'license_online_service_id' => $record->id,
+                'file_path' => "license-online-services/files/item-{$number}.pdf",
+            ], [
+                'file_name' => $service['file_name'],
+                'file_type' => 'application/pdf',
+                'file_size' => 0,
+            ]);
         }
+
+        LicenseOnlineServiceFile::query()
+            ->whereNotIn('license_online_service_id', $ids)
+            ->delete();
+
+        LicenseOnlineService::query()
+            ->whereNotIn('id', $ids)
+            ->delete();
+    }
+
+    /**
+     * جوازها و فورم‌هایی که شاروالی هرات برای شهروندان و کسبه دارد.
+     *
+     * @return list<array{name: string, type: LicenseOnlineServiceType, description: string, file_name: string}>
+     */
+    private function services(): array
+    {
+        return [
+            [
+                'name' => 'جواز ساختمانی',
+                'type' => LicenseOnlineServiceType::LicenseRequest,
+                'description' => 'درخواست جواز اعمار و نظارت ساختمان مطابق نقشه و پلان شهر هرات.',
+                'file_name' => 'جواز-ساختمانی.pdf',
+            ],
+            [
+                'name' => 'جواز تجارتی',
+                'type' => LicenseOnlineServiceType::LicenseRequest,
+                'description' => 'صدور و تجدید جواز کسبه و اماکن تجارتی شهر هرات.',
+                'file_name' => 'جواز-تجارتی.pdf',
+            ],
+            [
+                'name' => 'نقشه پلان',
+                'type' => LicenseOnlineServiceType::LicenseRequest,
+                'description' => 'درخواست نقشه و پلان ساختمانی. مالیه نقشه پلان از عواید شاروالی هرات است.',
+                'file_name' => 'نقشه-پلان.pdf',
+            ],
+            [
+                'name' => 'جواز نصب تابلو',
+                'type' => LicenseOnlineServiceType::LicenseRequest,
+                'description' => 'اجازه نصب بل و تابلوی اعلانات در سطح شهر و پرداخت مالیه اعلانات.',
+                'file_name' => 'جواز-تابلو.pdf',
+            ],
+            [
+                'name' => 'جواز حفر چاه',
+                'type' => LicenseOnlineServiceType::LicenseRequest,
+                'description' => 'درخواست حفر چاه در ساحات شهری، از جمله پروژه‌های آبیاری بلوارها.',
+                'file_name' => 'جواز-حفر-چاه.pdf',
+            ],
+            [
+                'name' => 'فورم درخواست جواز ساختمانی',
+                'type' => LicenseOnlineServiceType::OnlineForm,
+                'description' => 'فورم معلومات مالک، آدرس ساحه و مشخصات ساختمان برای جواز ساختمانی.',
+                'file_name' => 'فورم-جواز-ساختمانی.pdf',
+            ],
+            [
+                'name' => 'فورم درخواست جواز تجارتی',
+                'type' => LicenseOnlineServiceType::OnlineForm,
+                'description' => 'فورم ثبت کسبه، آدرس دکان و نوع فعالیت برای جواز تجارتی.',
+                'file_name' => 'فورم-جواز-تجارتی.pdf',
+            ],
+            [
+                'name' => 'فورم تمدید جواز',
+                'type' => LicenseOnlineServiceType::OnlineForm,
+                'description' => 'فورم تمدید جواز ساختمانی یا تجارتی که مهلت آن تمام شده است.',
+                'file_name' => 'فورم-تمدید-جواز.pdf',
+            ],
+            [
+                'name' => 'فورم اجاره ملک شاروالی',
+                'type' => LicenseOnlineServiceType::OnlineForm,
+                'description' => 'فورم اشتراک در داوطلبی اجاره زمین یا دکان ملکیت شاروالی هرات.',
+                'file_name' => 'فورم-اجاره-ملک.pdf',
+            ],
+        ];
     }
 }

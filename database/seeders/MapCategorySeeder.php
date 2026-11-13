@@ -15,16 +15,31 @@ class MapCategorySeeder extends Seeder
     public function run(): void
     {
         $userId = $this->adminId();
+        $categories = [
+            ['اداره شاروالی', 'دفتر و شعبات شاروالی هرات.'],
+            ['آثار تاریخی', 'بناهای تاریخی شناخته‌شده شهر هرات.'],
+            ['بازار', 'بازارها و راسته‌های اصلی شهر.'],
+            ['ساحه پروژه', 'سرک‌ها و ساحاتی که پروژه شاروالی در آن جریان دارد.'],
+        ];
 
-        for ($i = 1; $i <= $this->seedCount(); $i++) {
-            $this->upsert(MapCategory::class, ['slug' => "map-category-{$i}"], [
-                'name' => "دسته‌بندی نقشه {$i}",
-                'lang' => Language::All,
-                'description' => "توضیحات دسته‌بندی نقشه {$i}.",
+        foreach ($categories as $index => [$name, $description]) {
+            $number = $index + 1;
+
+            $this->upsert(MapCategory::class, ['slug' => "map-category-{$number}"], [
+                'name' => $name,
+                'lang' => Language::Dari,
+                'description' => $description,
                 'status' => RecordStatus::Active,
-                'sort_order' => $i,
+                'sort_order' => $number,
                 'user_id' => $userId,
             ]);
         }
+
+        MapCategory::query()
+            ->whereNotIn('slug', array_map(
+                fn (int $number) => 'map-category-'.$number,
+                range(1, count($categories))
+            ))
+            ->delete();
     }
 }

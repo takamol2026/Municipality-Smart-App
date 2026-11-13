@@ -14,15 +14,30 @@ class ProjectCategorySeeder extends Seeder
     public function run(): void
     {
         $userId = $this->adminId();
+        $categories = [
+            ['آسفالت و زیرسازی', 'آسفالت، کانکریت و زیرسازی سرک‌ها و کوچه‌های شهر هرات.'],
+            ['کانال و پلچک', 'اعمار کانال دو طرف سرک و پلچک همراه با پروژه‌های سرک.'],
+            ['آدرس‌دهی جاده‌ها', 'نصب لوحه آدرس در سرک‌ها، جاده‌های فرعی و بلوارهای نواحی شهر.'],
+            ['چاه و آبیاری', 'حفر چاه و آبیاری بلوارها و ساحات سبز.'],
+        ];
 
-        for ($i = 1; $i <= $this->seedCount(); $i++) {
-            $this->upsert(ProjectCategory::class, ['slug' => "project-category-{$i}"], [
-                'name' => "دسته‌بندی پروژه {$i}",
-                'description' => "توضیحات دسته‌بندی پروژه {$i}.",
+        foreach ($categories as $index => [$name, $description]) {
+            $number = $index + 1;
+
+            $this->upsert(ProjectCategory::class, ['slug' => "project-category-{$number}"], [
+                'name' => $name,
+                'description' => $description,
                 'status' => RecordStatus::Active,
-                'sort_order' => $i,
+                'sort_order' => $number,
                 'user_id' => $userId,
             ]);
         }
+
+        ProjectCategory::query()
+            ->whereNotIn('slug', array_map(
+                fn (int $number) => 'project-category-'.$number,
+                range(1, count($categories))
+            ))
+            ->delete();
     }
 }

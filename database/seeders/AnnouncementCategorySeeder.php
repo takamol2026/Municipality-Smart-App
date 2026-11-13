@@ -15,15 +15,30 @@ class AnnouncementCategorySeeder extends Seeder
     public function run(): void
     {
         $userId = $this->adminId();
+        $categories = [
+            'اخبار پروژه‌ها',
+            'داوطلبی',
+            'اطلاعیه شهروندان',
+            'اجاره و املاک',
+        ];
 
-        for ($i = 1; $i <= $this->seedCount(); $i++) {
-            $this->upsert(AnnouncementCategory::class, ['slug' => "announcement-category-{$i}"], [
-                'name' => "دسته‌بندی اطلاعیه {$i}",
-                'lang' => Language::All,
+        foreach ($categories as $index => $name) {
+            $number = $index + 1;
+
+            $this->upsert(AnnouncementCategory::class, ['slug' => "announcement-category-{$number}"], [
+                'name' => $name,
+                'lang' => Language::Dari,
                 'status' => RecordStatus::Active,
-                'sort_order' => $i,
+                'sort_order' => $number,
                 'user_id' => $userId,
             ]);
         }
+
+        AnnouncementCategory::query()
+            ->whereNotIn('slug', array_map(
+                fn (int $number) => 'announcement-category-'.$number,
+                range(1, count($categories))
+            ))
+            ->delete();
     }
 }

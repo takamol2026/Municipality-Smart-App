@@ -15,16 +15,29 @@ class RentalCategorySeeder extends Seeder
     public function run(): void
     {
         $userId = $this->adminId();
+        $categories = [
+            ['زمین', 'زمین‌های ملکیت شاروالی هرات که به اجاره اعلام می‌شوند.'],
+            ['دکان', 'دکان‌ها و حجره‌های ملکیت شاروالی در بازارها و جاده‌های شهر.'],
+        ];
 
-        for ($i = 1; $i <= $this->seedCount(); $i++) {
-            $this->upsert(RentalCategory::class, ['slug' => "rental-category-{$i}"], [
-                'name' => "دسته‌بندی اجاره {$i}",
-                'lang' => Language::All,
-                'description' => "توضیحات دسته‌بندی اجاره {$i}.",
+        foreach ($categories as $index => [$name, $description]) {
+            $number = $index + 1;
+
+            $this->upsert(RentalCategory::class, ['slug' => "rental-category-{$number}"], [
+                'name' => $name,
+                'lang' => Language::Dari,
+                'description' => $description,
                 'status' => RecordStatus::Active,
-                'sort_order' => $i,
+                'sort_order' => $number,
                 'user_id' => $userId,
             ]);
         }
+
+        RentalCategory::query()
+            ->whereNotIn('slug', array_map(
+                fn (int $number) => 'rental-category-'.$number,
+                range(1, count($categories))
+            ))
+            ->delete();
     }
 }
