@@ -13,4 +13,5 @@ require __DIR__.'/api/complaints.php';
 require __DIR__.'/api/participations.php';
 require __DIR__.'/api/suggestions.php';
 require __DIR__.'/api/social-links.php';
+require __DIR__.'/api/organization-charts.php';
 require __DIR__.'/api/license-online-services.php';

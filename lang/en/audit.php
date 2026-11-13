@@ -68,6 +68,7 @@ return [
         'Participation' => 'Public participation',
         'Suggestion' => 'Suggestion',
         'SocialLink' => 'Social network',
+        'OrganizationChart' => 'Organizational chart',
         'LicenseOnlineService' => 'License and online form',
         'LicenseOnlineServiceFile' => 'License and online form file',
     ],

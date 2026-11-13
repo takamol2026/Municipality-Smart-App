@@ -68,6 +68,7 @@ return [
         'Participation' => 'ولسي ګډون',
         'Suggestion' => 'وړاندیز',
         'SocialLink' => 'ټولنیزه شبکه',
+        'OrganizationChart' => 'تشکیلاتي چارت',
         'LicenseOnlineService' => 'د جواز غوښتنه او آنلاین فورم',
         'LicenseOnlineServiceFile' => 'د جواز او آنلاین فورم فایل',
     ],

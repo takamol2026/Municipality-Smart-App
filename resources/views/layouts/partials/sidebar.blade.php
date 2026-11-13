@@ -256,6 +256,25 @@
                 </li>
 
                 <li class="nav-item">
+                    <a href="#sidebarOrganizationCharts" class="nav-link menu-link {{ $isActive('organization-charts') ? '' : 'collapsed' }}"
+                       data-bs-toggle="collapse" role="button"
+                       aria-expanded="{{ $isActive('organization-charts') ? 'true' : 'false' }}"
+                       aria-controls="sidebarOrganizationCharts">
+                        <i class="bx bx-sitemap"></i> <span>{{ __('sidebar.organization_chart') }}</span>
+                    </a>
+                    <div class="collapse menu-dropdown {{ $isActive('organization-charts') ? 'show' : '' }}" id="sidebarOrganizationCharts">
+                        <ul class="nav nav-sm flex-column">
+                            <li class="nav-item">
+                                <a href="{{ route('organization-charts.create') }}" class="nav-link {{ request()->routeIs('organization-charts.create') ? 'active' : '' }}">{{ __('sidebar.organization_chart_create') }}</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('organization-charts.index') }}" class="nav-link {{ request()->routeIs('organization-charts.index') ? 'active' : '' }}">{{ __('sidebar.organization_chart_list') }}</a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li class="nav-item">
                     <a href="{{ route('complaints.index') }}" class="nav-link menu-link {{ request()->routeIs('complaints.index') ? 'active' : '' }}">
                         <i class="bx bx-message-error"></i> <span>{{ __('sidebar.complaints') }}</span>
                         <span class="badge bg-info-subtle text-info ms-auto" title="{{ __('complaints.status_reviewing') }}">{{ $reviewingComplaints }}</span>

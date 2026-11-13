@@ -68,6 +68,7 @@ return [
         'Participation' => 'مشارکت مردمی',
         'Suggestion' => 'پیشنهاد',
         'SocialLink' => 'شبکه اجتماعی',
+        'OrganizationChart' => 'چارت تشکیلاتی',
         'LicenseOnlineService' => 'درخواست جواز و فرم آنلاین',
         'LicenseOnlineServiceFile' => 'فایل جواز و فرم آنلاین',
     ],

@@ -74,6 +74,7 @@ class AuditLog extends Model
             Participation::class,
             Suggestion::class,
             SocialLink::class,
+            OrganizationChart::class,
             LicenseOnlineService::class,
             LicenseOnlineServiceFile::class,
         ];

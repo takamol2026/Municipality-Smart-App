@@ -14,6 +14,7 @@ use App\Http\Controllers\HistoricalAttractionCategoryController;
 use App\Http\Controllers\HistoricalAttractionController;
 use App\Http\Controllers\LicenseOnlineServiceController;
 use App\Http\Controllers\MapCategoryController;
+use App\Http\Controllers\OrganizationChartController;
 use App\Http\Controllers\MapLocationController;
 use App\Http\Controllers\ParticipationController;
 use App\Http\Controllers\ProfileController;
@@ -209,6 +210,14 @@ Route::middleware('auth')->group(function () {
     Route::get('suggestions', [SuggestionController::class, 'index'])->name('suggestions.index');
     Route::get('suggestions/{suggestion}/image', [SuggestionController::class, 'downloadImage'])->name('suggestions.image');
     Route::put('suggestions/{suggestion}', [SuggestionController::class, 'update'])->name('suggestions.update');
+
+    Route::get('organization-charts', [OrganizationChartController::class, 'index'])->name('organization-charts.index');
+    Route::get('organization-charts/create', [OrganizationChartController::class, 'create'])->name('organization-charts.create');
+    Route::post('organization-charts', [OrganizationChartController::class, 'store'])->name('organization-charts.store');
+    Route::get('organization-charts/{organizationChart}/image', [OrganizationChartController::class, 'downloadImage'])->name('organization-charts.image');
+    Route::get('organization-charts/{organizationChart}/edit', [OrganizationChartController::class, 'edit'])->name('organization-charts.edit');
+    Route::put('organization-charts/{organizationChart}', [OrganizationChartController::class, 'update'])->name('organization-charts.update');
+    Route::delete('organization-charts/{organizationChart}', [OrganizationChartController::class, 'destroy'])->name('organization-charts.destroy');
 
     Route::get('social-links', [SocialLinkController::class, 'index'])->name('social-links.index');
     Route::get('social-links/create', [SocialLinkController::class, 'create'])->name('social-links.create');
