@@ -16,6 +16,7 @@ return [
     'in_progress' => 'In progress',
     'completed' => 'Completed',
     'not_started' => 'Not started',
+    'cancelled' => 'Cancelled',
     'benefits' => 'Benefits',
     'benefits_placeholder' => 'Enter the project benefits',
     'delete_confirm' => 'Delete this project?',

@@ -70,7 +70,7 @@
                 </div>
                 <div class="card-body">
                     <div id="simple_dount_chart"
-                         data-colors='["--tb-warning", "--tb-info", "--tb-success"]'
+                         data-colors='["--tb-warning", "--tb-info", "--tb-success", "--tb-danger"]'
                          class="apex-charts"
                          dir="ltr"></div>
                 </div>

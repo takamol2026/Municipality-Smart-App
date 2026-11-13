@@ -149,11 +149,13 @@ class DashboardController extends Controller
                 __('projects.not_started'),
                 __('projects.in_progress'),
                 __('projects.completed'),
+                __('projects.cancelled'),
             ],
             'series' => [
                 Project::query()->where('status_publish', PublishStatus::NotStarted)->count(),
                 Project::query()->where('status_publish', PublishStatus::InProgress)->count(),
                 Project::query()->where('status_publish', PublishStatus::Completed)->count(),
+                Project::query()->where('status_publish', PublishStatus::Cancelled)->count(),
             ],
         ];
 

@@ -108,6 +108,8 @@
                                                 <span class="badge bg-success-subtle text-success">{{ $project->status_publish->label() }}</span>
                                             @elseif ($project->status_publish === \App\Enums\PublishStatus::InProgress)
                                                 <span class="badge bg-warning-subtle text-warning">{{ $project->status_publish->label() }}</span>
+                                            @elseif ($project->status_publish === \App\Enums\PublishStatus::Cancelled)
+                                                <span class="badge bg-danger-subtle text-danger">{{ $project->status_publish->label() }}</span>
                                             @else
                                                 <span class="badge bg-secondary-subtle text-secondary">{{ $project->status_publish->label() }}</span>
                                             @endif

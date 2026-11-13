@@ -16,6 +16,7 @@ return [
     'in_progress' => 'د کار په حال کې',
     'completed' => 'بشپړ شوی',
     'not_started' => 'لا نه دی پیل شوی',
+    'cancelled' => 'لغوه شوي',
     'benefits' => 'ګټې',
     'benefits_placeholder' => 'د پروژې ګټې وليکئ',
     'delete_confirm' => 'دا پروژه ړنګه شي؟',

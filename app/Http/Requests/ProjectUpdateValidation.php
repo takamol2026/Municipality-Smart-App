@@ -39,7 +39,7 @@ class ProjectUpdateValidation extends FormRequest
             'end_date' => ['nullable', 'date', 'after_or_equal:start_date'],
             'image' => ['nullable', 'image'],
             'status' => ['required', 'in:active,inactive'],
-            'status_publish' => ['required', 'in:in_progress,completed,not_started'],
+            'status_publish' => ['required', 'in:in_progress,completed,not_started,cancelled'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'media' => ['nullable', 'array'],
             'media.*.title' => ['nullable', 'string', 'max:255'],

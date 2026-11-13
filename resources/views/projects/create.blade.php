@@ -143,6 +143,10 @@
                                             <input class="form-check-input @error('status_publish') is-invalid @enderror" type="radio" name="status_publish" id="status_not_started" value="not_started" @checked(old('status_publish', 'not_started') === 'not_started')>
                                             <label class="form-check-label" for="status_not_started">{{ __('projects.not_started') }}</label>
                                         </div>
+                                        <div class="form-check form-check-inline form-radio-danger">
+                                            <input class="form-check-input @error('status_publish') is-invalid @enderror" type="radio" name="status_publish" id="status_cancelled" value="cancelled" @checked(old('status_publish') === 'cancelled')>
+                                            <label class="form-check-label" for="status_cancelled">{{ __('projects.cancelled') }}</label>
+                                        </div>
                                         @error('status_publish')
                                             <div class="text-danger small d-block mt-1">{{ $message }}</div>
                                         @enderror
