@@ -3,6 +3,7 @@
 use App\Http\Controllers\AnnouncementCategoryController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuditLogController;
+use App\Http\Controllers\BackupController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
@@ -53,6 +54,15 @@ Route::middleware('auth')->group(function () {
     Route::put('profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
 
     Route::get('audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
+
+    Route::get('backups', [BackupController::class, 'index'])->name('backups.index');
+    Route::post('backups', [BackupController::class, 'store'])->name('backups.store');
+    Route::get('backups/{backup}/download', [BackupController::class, 'download'])->where('backup', '[\w\-.]+\.zip')->name('backups.download');
+    Route::delete('backups/{backup}', [BackupController::class, 'destroy'])->where('backup', '[\w\-.]+\.zip')->name('backups.destroy');
+    Route::get('backups/{backup}/restore', [BackupController::class, 'restoreForm'])->where('backup', '[\w\-.]+\.zip')->name('backups.restore');
+    Route::post('backups/{backup}/restore', [BackupController::class, 'restorePrepare'])->where('backup', '[\w\-.]+\.zip')->name('backups.restore.prepare');
+    Route::get('backups/{backup}/restore/confirm', [BackupController::class, 'restoreConfirmForm'])->where('backup', '[\w\-.]+\.zip')->name('backups.restore.confirm');
+    Route::post('backups/{backup}/restore/confirm', [BackupController::class, 'restore'])->where('backup', '[\w\-.]+\.zip')->name('backups.restore.store');
 
     Route::get('users', [UserController::class, 'index'])->name('users.index');
     Route::get('users/create', [UserController::class, 'create'])->name('users.create');

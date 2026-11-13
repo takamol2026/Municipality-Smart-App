@@ -36,6 +36,8 @@ return [
         'login' => 'ورود',
         'logout' => 'خروج',
         'login_failed' => 'ورود ناموفق',
+        'backup' => 'نسخه پشتیبان',
+        'restore' => 'بازیابی داده',
     ],
     'subjects' => [
         'auth' => 'ورود و خروج',

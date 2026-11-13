@@ -11,6 +11,8 @@ enum AuditAction: string
     case Login = 'login';
     case Logout = 'logout';
     case LoginFailed = 'login_failed';
+    case Backup = 'backup';
+    case Restore = 'restore';
 
     public function label(): string
     {
@@ -26,6 +28,8 @@ enum AuditAction: string
             self::Restored => 'bg-info-subtle text-info',
             self::Logout => 'bg-secondary-subtle text-secondary',
             self::LoginFailed => 'bg-warning-subtle text-warning',
+            self::Backup => 'bg-primary-subtle text-primary',
+            self::Restore => 'bg-danger-subtle text-danger',
         };
     }
 }

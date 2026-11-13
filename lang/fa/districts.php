@@ -20,6 +20,7 @@ return [
     'longitude' => 'طول جغرافیایی',
     'latitude_placeholder' => 'عرض جغرافیایی، مثال: 34.3529',
     'longitude_placeholder' => 'طول جغرافیایی، مثال: 62.2040',
+    'image' => 'پوستر',
     'delete_confirm' => 'این ناحیه حذف شود؟',
     'saved' => 'ناحیه با موفقیت ذخیره شد.',
     'updated' => 'ناحیه با موفقیت ویرایش شد.',

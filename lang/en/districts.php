@@ -20,6 +20,7 @@ return [
     'longitude' => 'Longitude',
     'latitude_placeholder' => 'Latitude, example: 34.3529',
     'longitude_placeholder' => 'Longitude, example: 62.2040',
+    'image' => 'Poster',
     'delete_confirm' => 'Delete this district?',
     'saved' => 'District saved successfully.',
     'updated' => 'District updated successfully.',

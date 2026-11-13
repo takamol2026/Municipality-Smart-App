@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Enums\AuditAction;
 use App\Services\AuditLogger;
+use App\Services\BackupManager;
+use Throwable;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
@@ -27,6 +29,16 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::defaultView('pagination.bootstrap');
+
+        if (! app()->runningInConsole()) {
+            app()->terminating(function () {
+                try {
+                    app(BackupManager::class)->createDaily();
+                } catch (Throwable $exception) {
+                    report($exception);
+                }
+            });
+        }
 
         foreach (['created', 'updated', 'deleted', 'restored'] as $event) {
             Event::listen('eloquent.'.$event.': *', function (string $eventName, array $payload) use ($event) {

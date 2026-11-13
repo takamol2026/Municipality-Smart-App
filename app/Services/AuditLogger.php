@@ -50,6 +50,32 @@ class AuditLogger
         );
     }
 
+    /**
+     * @param  array<string, mixed>  $context
+     */
+    public static function event(AuditAction $action, ?string $label, array $context = []): void
+    {
+        if (self::shouldSkip()) {
+            return;
+        }
+
+        $user = auth()->user();
+
+        if ($user instanceof User && ! User::query()->whereKey($user->getKey())->exists()) {
+            $user = null;
+        }
+
+        self::store(
+            action: $action,
+            user: $user,
+            type: null,
+            id: null,
+            label: $label,
+            old: [],
+            new: self::context($context),
+        );
+    }
+
     public static function auth(AuditAction $action, mixed $user, array $context = []): void
     {
         if (self::shouldSkip()) {

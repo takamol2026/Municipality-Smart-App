@@ -36,6 +36,8 @@ return [
         'login' => 'ننوتل',
         'logout' => 'وتل',
         'login_failed' => 'ناکام ننوتل',
+        'backup' => 'بیک اپ',
+        'restore' => 'د معلوماتو بیارغونه',
     ],
     'subjects' => [
         'auth' => 'ننوتل او وتل',

@@ -45,4 +45,5 @@ return [
     'users' => 'User registration',
     'users_list' => 'User list',
     'users_create' => 'Add user',
+    'backups' => 'Backup and restore',
 ];

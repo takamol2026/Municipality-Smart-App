@@ -341,6 +341,12 @@
                         <i class="bx bx-list-check"></i> <span>{{ __('audit.menu') }}</span>
                     </a>
                 </li>
+
+                <li class="nav-item">
+                    <a href="{{ route('backups.index') }}" class="nav-link menu-link {{ request()->routeIs('backups.*') ? 'active' : '' }}">
+                        <i class="bx bx-data"></i> <span>{{ __('sidebar.backups') }}</span>
+                    </a>
+                </li>
             </ul>
         </div>
     </div>

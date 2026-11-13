@@ -36,6 +36,8 @@ return [
         'login' => 'Signed in',
         'logout' => 'Signed out',
         'login_failed' => 'Failed sign-in',
+        'backup' => 'Backup',
+        'restore' => 'Data restore',
     ],
     'subjects' => [
         'auth' => 'Sign-in',
