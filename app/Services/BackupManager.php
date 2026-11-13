@@ -227,9 +227,87 @@ class BackupManager
         return $safety;
     }
 
+    public function storeUpload(\Illuminate\Http\UploadedFile $file): string
+    {
+        $name = $this->filename('upload', now()->timezone('Asia/Kabul'));
+        $file->move($this->directory(), $name);
+        $path = $this->directory().DIRECTORY_SEPARATOR.$name;
+        $zip = new ZipArchive();
+        $opened = $zip->open($path);
+        $valid = $opened === true
+            && $zip->locateName('database.sql') !== false
+            && $zip->locateName('manifest.json') !== false;
+
+        if ($opened === true) {
+            $zip->close();
+        }
+
+        if (! $valid) {
+            File::delete($path);
+
+            throw new RuntimeException(__('backups.invalid'));
+        }
+
+        return $name;
+    }
+
+    public function uploadLimitBytes(): int
+    {
+        $upload = $this->iniBytes((string) ini_get('upload_max_filesize'));
+        $post = $this->iniBytes((string) ini_get('post_max_size'));
+
+        return max(0, min($upload, $post) - 1024);
+    }
+
     public function delete(string $name): void
     {
         File::delete($this->path($name));
+    }
+
+    /**
+     * @param  array{backup: string, reason: string, requested_by: int, requested_name: string, requested_at: string, expires_at: int}  $pending
+     */
+    public function savePending(array $pending): void
+    {
+        File::put($this->pendingPath(), json_encode($pending, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?: '{}');
+    }
+
+    /**
+     * @return array{backup: string, reason: string, requested_by: int, requested_name: string, requested_at: string, expires_at: int}|null
+     */
+    public function pending(): ?array
+    {
+        $path = $this->pendingPath();
+
+        if (! is_file($path)) {
+            return null;
+        }
+
+        $decoded = json_decode((string) file_get_contents($path), true);
+
+        if (! is_array($decoded) || ! isset($decoded['backup'], $decoded['reason'], $decoded['requested_by'], $decoded['expires_at'])) {
+            File::delete($path);
+
+            return null;
+        }
+
+        if ((int) $decoded['expires_at'] < now()->getTimestamp() || ! $this->validName((string) $decoded['backup']) || ! is_file($this->directory().DIRECTORY_SEPARATOR.$decoded['backup'])) {
+            File::delete($path);
+
+            return null;
+        }
+
+        return $decoded;
+    }
+
+    public function clearPending(): void
+    {
+        File::delete($this->pendingPath());
+    }
+
+    private function pendingPath(): string
+    {
+        return $this->directory().DIRECTORY_SEPARATOR.'pending-restore.json';
     }
 
     public function path(string $name): string
@@ -779,7 +857,23 @@ class BackupManager
 
     private function validName(string $name): bool
     {
-        return preg_match('/^(backup|daily|pre-restore)-\d{8}-\d{6}(?:-\d+)?\.zip$/', $name) === 1;
+        return preg_match('/^(backup|daily|upload|pre-restore)-\d{8}-\d{6}(?:-\d+)?\.zip$/', $name) === 1;
+    }
+
+    private function iniBytes(string $value): int
+    {
+        $value = trim($value);
+        $unit = strtolower(substr($value, -1));
+        $number = (float) $value;
+
+        $bytes = match ($unit) {
+            'g' => $number * 1073741824,
+            'm' => $number * 1048576,
+            'k' => $number * 1024,
+            default => $number,
+        };
+
+        return (int) $bytes;
     }
 
     private function databaseName(): string

@@ -55,8 +55,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
 
+    Route::get('backups/restore-approval', [BackupController::class, 'approveForm'])->name('backups.approve');
+    Route::post('backups/restore-approval', [BackupController::class, 'approve'])->name('backups.approve.store');
+    Route::delete('backups/restore-approval', [BackupController::class, 'cancelApproval'])->name('backups.approve.cancel');
     Route::get('backups', [BackupController::class, 'index'])->name('backups.index');
     Route::post('backups', [BackupController::class, 'store'])->name('backups.store');
+    Route::post('backups/upload', [BackupController::class, 'upload'])->name('backups.upload');
     Route::get('backups/{backup}/download', [BackupController::class, 'download'])->where('backup', '[\w\-.]+\.zip')->name('backups.download');
     Route::delete('backups/{backup}', [BackupController::class, 'destroy'])->where('backup', '[\w\-.]+\.zip')->name('backups.destroy');
     Route::get('backups/{backup}/restore', [BackupController::class, 'restoreForm'])->where('backup', '[\w\-.]+\.zip')->name('backups.restore');

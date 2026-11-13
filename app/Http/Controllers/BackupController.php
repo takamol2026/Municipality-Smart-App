@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\BackupRestoreApproveRequest;
 use App\Http\Requests\BackupRestoreConfirmRequest;
 use App\Http\Requests\BackupRestorePrepareRequest;
 use App\Services\BackupManager;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 use RuntimeException;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
@@ -19,6 +21,8 @@ class BackupController extends Controller
         return view('backups.index', [
             'current' => $this->backups->stats(),
             'backups' => $this->backups->list(),
+            'pending' => $this->backups->pending(),
+            'uploadMax' => $this->backups->uploadLimitBytes(),
         ]);
     }
 
@@ -35,6 +39,33 @@ class BackupController extends Controller
         }
 
         return redirect()->route('backups.index')->with('success', __('backups.created'));
+    }
+
+    public function upload(Request $request): RedirectResponse
+    {
+        if ($this->backups->pending() !== null) {
+            return redirect()->route('backups.index')->with('error', __('backups.pending_exists'));
+        }
+
+        $maxKb = max(1, (int) floor($this->backups->uploadLimitBytes() / 1024));
+        $request->validate([
+            'file' => ['required', 'file', 'max:'.$maxKb],
+        ], [
+            'file.required' => __('backups.file_required'),
+            'file.max' => __('backups.file_max'),
+        ]);
+
+        try {
+            $name = $this->backups->storeUpload($request->file('file'));
+        } catch (RuntimeException $exception) {
+            report($exception);
+
+            return redirect()->route('backups.index')->with('error', $exception->getMessage());
+        }
+
+        return redirect()
+            ->route('backups.restore', $name)
+            ->with('success', __('backups.uploaded'));
     }
 
     public function download(string $backup): BinaryFileResponse
@@ -56,6 +87,10 @@ class BackupController extends Controller
 
     public function restorePrepare(BackupRestorePrepareRequest $request, string $backup): RedirectResponse
     {
+        if ($this->backups->pending() !== null) {
+            return redirect()->route('backups.index')->with('error', __('backups.pending_exists'));
+        }
+
         $this->backups->find($backup);
 
         $request->session()->put('backup_restore', [
@@ -90,22 +125,71 @@ class BackupController extends Controller
                 ->with('error', __('backups.expired'));
         }
 
+        $user = $request->user();
+        $request->session()->forget('backup_restore');
+        $this->backups->savePending([
+            'backup' => $backup,
+            'reason' => $pending['reason'],
+            'requested_by' => (int) $user->id,
+            'requested_name' => trim($user->name.' '.$user->last_name) ?: (string) $user->username,
+            'requested_at' => now()->format('Y-m-d H:i:s'),
+            'expires_at' => now()->addHours(4)->getTimestamp(),
+        ]);
+
+        return redirect()
+            ->route('backups.index')
+            ->with('success', __('backups.submitted'));
+    }
+
+    public function approveForm(): View|RedirectResponse
+    {
+        $pending = $this->backups->pending();
+
+        if ($pending === null) {
+            return redirect()->route('backups.index')->with('error', __('backups.expired'));
+        }
+
+        return view('backups.approve', array_merge($this->restoreData($pending['backup']), [
+            'pending' => $pending,
+            'isRequester' => (int) auth()->id() === (int) $pending['requested_by'],
+        ]));
+    }
+
+    public function approve(BackupRestoreApproveRequest $request): RedirectResponse
+    {
+        $pending = $this->backups->pending();
+
+        if ($pending === null) {
+            return redirect()->route('backups.index')->with('error', __('backups.expired'));
+        }
+
+        if ((int) $request->user()->id === (int) $pending['requested_by']) {
+            return redirect()->route('backups.approve')->with('error', __('backups.same_user'));
+        }
+
         set_time_limit(0);
 
         try {
-            $safety = $this->backups->restore($backup, $pending['reason']);
+            $safety = $this->backups->restore($pending['backup'], $pending['reason']);
         } catch (RuntimeException $exception) {
             report($exception);
-            $request->session()->forget('backup_restore');
+            $this->backups->clearPending();
 
             return redirect()->route('backups.index')->with('error', $exception->getMessage());
         }
 
-        $request->session()->forget('backup_restore');
+        $this->backups->clearPending();
 
         return redirect()
             ->route('backups.index')
             ->with('success', __('backups.restored', ['name' => $safety]));
+    }
+
+    public function cancelApproval(): RedirectResponse
+    {
+        $this->backups->clearPending();
+
+        return redirect()->route('backups.index')->with('success', __('backups.cancelled'));
     }
 
     /**

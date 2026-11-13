@@ -17,6 +17,14 @@
             @if (session('error'))
                 <div class="alert alert-danger">{{ session('error') }}</div>
             @endif
+            @if ($pending)
+                <div class="alert alert-warning">
+                    <h5 class="alert-heading">{{ __('backups.pending_title') }}</h5>
+                    <p class="mb-2">{{ __('backups.pending_body') }}</p>
+                    <p class="mb-2">{{ __('backups.requested_by') }}: {{ $pending['requested_name'] }} — {{ $pending['backup'] }}</p>
+                    <a href="{{ route('backups.approve') }}" class="btn btn-sm btn-danger">{{ __('backups.review_request') }}</a>
+                </div>
+            @endif
 
             <div class="card">
                 <div class="card-header">
@@ -34,6 +42,18 @@
                         <p class="text-muted">{{ __('backups.create_help') }}</p>
                         <p class="text-muted">{{ __('backups.daily_help') }}</p>
                         <button type="submit" class="btn btn-primary">{{ __('backups.create') }}</button>
+                    </form>
+                    <hr>
+                    <form action="{{ route('backups.upload') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+                        <label for="file" class="form-label">{{ __('backups.upload') }}</label>
+                        <p class="text-muted">{{ __('backups.upload_help') }}</p>
+                        <p class="text-muted">{{ __('backups.upload_limit', ['size' => \App\Services\BackupManager::humanSize($uploadMax)]) }}</p>
+                        <input type="file" name="file" id="file" class="form-control @error('file') is-invalid @enderror" accept=".zip,application/zip" required>
+                        @error('file')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                        <button type="submit" class="btn btn-danger mt-3">{{ __('backups.upload') }}</button>
                     </form>
                 </div>
             </div>

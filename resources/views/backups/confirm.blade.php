@@ -49,6 +49,7 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
+                        <p class="text-muted">{{ __('backups.pending_body') }}</p>
                         <button type="submit" class="btn btn-danger">{{ __('backups.final') }}</button>
                         <a href="{{ route('backups.restore', $backup['name']) }}" class="btn btn-light">{{ __('common.cancel') }}</a>
                     </form>
