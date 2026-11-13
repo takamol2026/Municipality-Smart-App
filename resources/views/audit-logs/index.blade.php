@@ -128,7 +128,7 @@
                                 @forelse ($logs as $log)
                                     <tr>
                                         <td>{{ $logs->firstItem() + $loop->index }}</td>
-                                        <td>{{ jalali_date($log->created_at, 'Y/m/d H:i') }}</td>
+                                        <td>{{ jalali_date($log->localCreatedAt(), 'Y/m/d H:i') }}</td>
                                         <td>{{ $log->actorName() }}</td>
                                         <td><span class="badge {{ $log->action->badgeClass() }}">{{ $log->action->label() }}</span></td>
                                         <td>{{ $log->subjectLabel() }}</td>
@@ -163,7 +163,7 @@
                                     <div class="modal-body">
                                         <dl class="row mb-3">
                                             <dt class="col-sm-3">{{ __('common.created_at') }}</dt>
-                                            <dd class="col-sm-9">{{ jalali_date($log->created_at, 'Y/m/d H:i') }}</dd>
+                                            <dd class="col-sm-9">{{ jalali_date($log->localCreatedAt(), 'Y/m/d H:i') }}</dd>
 
                                             <dt class="col-sm-3">{{ __('audit.user') }}</dt>
                                             <dd class="col-sm-9">{{ $log->actorName() }}</dd>

@@ -116,7 +116,7 @@
                             <tbody>
                                 @forelse ($recentAudits as $log)
                                     <tr>
-                                        <td>{{ jalali_date($log->created_at, 'Y/m/d H:i') }}</td>
+                                        <td>{{ jalali_date($log->localCreatedAt(), 'Y/m/d H:i') }}</td>
                                         <td>{{ $log->actorName() }}</td>
                                         <td><span class="badge {{ $log->action->badgeClass() }}">{{ $log->action->label() }}</span></td>
                                         <td>{{ $log->subjectLabel() }}</td>

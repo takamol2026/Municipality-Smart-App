@@ -11,6 +11,7 @@ use App\Enums\PublishStatus;
 use App\Enums\SuggestionStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 class AuditLog extends Model
 {
@@ -39,6 +40,11 @@ class AuditLog extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function localCreatedAt(): Carbon
+    {
+        return $this->created_at->copy()->timezone('Asia/Kabul');
     }
 
     /**

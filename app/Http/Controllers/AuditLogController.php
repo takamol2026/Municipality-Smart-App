@@ -7,6 +7,7 @@ use App\Models\Announcement;
 use App\Models\AuditLog;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\View\View;
 
 class AuditLogController extends Controller
@@ -58,10 +59,10 @@ class AuditLogController extends Controller
                 });
             })
             ->when($from = $this->gregorianDate($request->input('from')), function ($query) use ($from) {
-                $query->where('created_at', '>=', $from.' 00:00:00');
+                $query->where('created_at', '>=', Carbon::parse($from.' 00:00:00', 'Asia/Kabul'));
             })
             ->when($to = $this->gregorianDate($request->input('to')), function ($query) use ($to) {
-                $query->where('created_at', '<=', $to.' 23:59:59');
+                $query->where('created_at', '<=', Carbon::parse($to.' 23:59:59', 'Asia/Kabul'));
             })
             ->latest('id')
             ->paginate(15)
