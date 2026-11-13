@@ -20,5 +20,7 @@ return [
     'logout' => 'وتل',
     'login' => 'ننوتل',
     'language' => 'ژبه',
+    'notifications' => 'خبرتیاوې',
+    'no_notifications' => 'د ښودلو لپاره څه نشته.',
     'loading' => 'بارېږي...',
 ];

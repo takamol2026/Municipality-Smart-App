@@ -1,5 +1,33 @@
 @php
     $authUser = auth()->user();
+    $headerLatest = collect()
+        ->concat(\App\Models\Complaint::query()->latest('id')->limit(3)->get()->map(fn ($item) => [
+            'title' => $item->title,
+            'type' => __('sidebar.complaints'),
+            'status' => $item->status?->label(),
+            'url' => route('complaints.index', ['name' => $item->title]),
+            'icon' => 'bx bx-message-error',
+            'at' => $item->created_at,
+        ]))
+        ->concat(\App\Models\Participation::query()->latest('id')->limit(3)->get()->map(fn ($item) => [
+            'title' => $item->title,
+            'type' => __('sidebar.participations'),
+            'status' => $item->status?->label(),
+            'url' => route('participations.index', ['name' => $item->title]),
+            'icon' => 'bx bx-group',
+            'at' => $item->created_at,
+        ]))
+        ->concat(\App\Models\Suggestion::query()->latest('id')->limit(3)->get()->map(fn ($item) => [
+            'title' => $item->title,
+            'type' => __('sidebar.suggestions'),
+            'status' => $item->status?->label(),
+            'url' => route('suggestions.index', ['name' => $item->title]),
+            'icon' => 'bx bx-bulb',
+            'at' => $item->created_at,
+        ]))
+        ->sortByDesc(fn ($item) => $item['at']?->getTimestamp() ?? 0)
+        ->take(3)
+        ->values();
 @endphp
 
 <div class="vertical-overlay"></div>
@@ -86,6 +114,50 @@
                             <a href="#!" class="dropdown-item" data-mode="light"><i class="bx bx-sun align-middle me-2"></i> {{ __('header.theme_light') }}</a>
                             <a href="#!" class="dropdown-item" data-mode="dark"><i class="bx bx-moon align-middle me-2"></i> {{ __('header.theme_dark') }}</a>
                             <a href="#!" class="dropdown-item" data-mode="auto"><i class="bx bx-desktop align-middle me-2"></i> {{ __('header.theme_auto') }}</a>
+                        </div>
+                    </div>
+
+                    <div class="dropdown topbar-head-dropdown ms-1 header-item" id="notificationDropdown">
+                        <button type="button" class="btn btn-icon btn-topbar btn-ghost-dark rounded-circle" id="page-header-notifications-dropdown" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-haspopup="true" aria-expanded="false" aria-label="{{ __('header.notifications') }}">
+                            <i class="bx bx-bell fs-3xl"></i>
+                            @if ($headerLatest->isNotEmpty())
+                                <span class="position-absolute topbar-badge fs-3xs translate-middle badge rounded-pill bg-danger">{{ $headerLatest->count() }}</span>
+                            @endif
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end p-0" aria-labelledby="page-header-notifications-dropdown">
+                            <div class="dropdown-head rounded-top">
+                                <div class="p-3">
+                                    <h6 class="mb-0 fs-lg fw-semibold">
+                                        {{ __('header.notifications') }}
+                                        <span class="badge bg-danger-subtle text-danger fs-sm">{{ $headerLatest->count() }}</span>
+                                    </h6>
+                                </div>
+                            </div>
+                            <div class="py-2">
+                                @forelse ($headerLatest as $item)
+                                    <a href="{{ $item['url'] }}" class="text-reset notification-item d-block dropdown-item border-dashed border-bottom">
+                                        <div class="d-flex align-items-start">
+                                            <div class="avatar-xs flex-shrink-0 me-3">
+                                                <span class="avatar-title bg-info-subtle text-info rounded-circle">
+                                                    <i class="{{ $item['icon'] }}"></i>
+                                                </span>
+                                            </div>
+                                            <div class="flex-grow-1 overflow-hidden">
+                                                <p class="mb-1 fw-medium text-truncate">{{ $item['title'] }}</p>
+                                                <p class="mb-0 fs-xs text-muted">
+                                                    {{ $item['type'] }}
+                                                    @if ($item['status'])
+                                                        · {{ $item['status'] }}
+                                                    @endif
+                                                    · {{ jalali_date($item['at']) }}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </a>
+                                @empty
+                                    <p class="text-muted text-center mb-0 py-3">{{ __('header.no_notifications') }}</p>
+                                @endforelse
+                            </div>
                         </div>
                     </div>
 

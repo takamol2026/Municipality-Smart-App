@@ -20,5 +20,7 @@ return [
     'logout' => 'خروج',
     'login' => 'ورود',
     'language' => 'زبان',
+    'notifications' => 'اعلان‌ها',
+    'no_notifications' => 'موردی برای نمایش نیست.',
     'loading' => 'در حال بارگذاری...',
 ];

@@ -10,6 +10,15 @@
         return false;
     };
     $authUser = auth()->user();
+    $reviewingComplaints = \App\Models\Complaint::query()
+        ->where('status', \App\Enums\ComplaintStatus::Reviewing)
+        ->count();
+    $reviewingParticipations = \App\Models\Participation::query()
+        ->where('status', \App\Enums\ParticipationStatus::Reviewing)
+        ->count();
+    $reviewingSuggestions = \App\Models\Suggestion::query()
+        ->where('status', \App\Enums\SuggestionStatus::Reviewing)
+        ->count();
 @endphp
 
 <div class="app-menu navbar-menu">
@@ -249,18 +258,21 @@
                 <li class="nav-item">
                     <a href="{{ route('complaints.index') }}" class="nav-link menu-link {{ request()->routeIs('complaints.index') ? 'active' : '' }}">
                         <i class="bx bx-message-error"></i> <span>{{ __('sidebar.complaints') }}</span>
+                        <span class="badge bg-info-subtle text-info ms-auto" title="{{ __('complaints.status_reviewing') }}">{{ $reviewingComplaints }}</span>
                     </a>
                 </li>
 
                 <li class="nav-item">
                     <a href="{{ route('participations.index') }}" class="nav-link menu-link {{ request()->routeIs('participations.index') ? 'active' : '' }}">
                         <i class="bx bx-group"></i> <span>{{ __('sidebar.participations') }}</span>
+                        <span class="badge bg-info-subtle text-info ms-auto" title="{{ __('participations.status_reviewing') }}">{{ $reviewingParticipations }}</span>
                     </a>
                 </li>
 
                 <li class="nav-item">
                     <a href="{{ route('suggestions.index') }}" class="nav-link menu-link {{ request()->routeIs('suggestions.index') ? 'active' : '' }}">
                         <i class="bx bx-bulb"></i> <span>{{ __('sidebar.suggestions') }}</span>
+                        <span class="badge bg-info-subtle text-info ms-auto" title="{{ __('suggestions.status_reviewing') }}">{{ $reviewingSuggestions }}</span>
                     </a>
                 </li>
 

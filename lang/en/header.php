@@ -20,5 +20,7 @@ return [
     'logout' => 'Log out',
     'login' => 'Log in',
     'language' => 'Language',
+    'notifications' => 'Notifications',
+    'no_notifications' => 'Nothing to show.',
     'loading' => 'Loading...',
 ];
