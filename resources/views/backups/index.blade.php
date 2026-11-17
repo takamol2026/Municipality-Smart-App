@@ -17,14 +17,6 @@
             @if (session('error'))
                 <div class="alert alert-danger">{{ session('error') }}</div>
             @endif
-            @if ($pending)
-                <div class="alert alert-warning">
-                    <h5 class="alert-heading">{{ __('backups.pending_title') }}</h5>
-                    <p class="mb-2">{{ __('backups.pending_body') }}</p>
-                    <p class="mb-2">{{ __('backups.requested_by') }}: {{ $pending['requested_name'] }} — {{ $pending['backup'] }}</p>
-                    <a href="{{ route('backups.approve') }}" class="btn btn-sm btn-danger">{{ __('backups.review_request') }}</a>
-                </div>
-            @endif
 
             <div class="card">
                 <div class="card-header">

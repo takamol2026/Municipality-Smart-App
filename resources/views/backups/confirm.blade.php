@@ -49,7 +49,14 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                        <p class="text-muted">{{ __('backups.pending_body') }}</p>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">{{ __('backups.password') }}</label>
+                            <input type="password" name="password" id="password" class="form-control @error('password') is-invalid @enderror" autocomplete="current-password" required>
+                            @error('password')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                        <p class="text-muted">{{ __('backups.same_account') }}</p>
                         <button type="submit" class="btn btn-danger">{{ __('backups.final') }}</button>
                         <a href="{{ route('backups.restore', $backup['name']) }}" class="btn btn-light">{{ __('common.cancel') }}</a>
                     </form>

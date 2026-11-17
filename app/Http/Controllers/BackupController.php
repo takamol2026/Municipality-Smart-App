@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\BackupRestoreApproveRequest;
 use App\Http\Requests\BackupRestoreConfirmRequest;
 use App\Http\Requests\BackupRestorePrepareRequest;
 use App\Services\BackupManager;
@@ -21,7 +20,6 @@ class BackupController extends Controller
         return view('backups.index', [
             'current' => $this->backups->stats(),
             'backups' => $this->backups->list(),
-            'pending' => $this->backups->pending(),
             'uploadMax' => $this->backups->uploadLimitBytes(),
         ]);
     }
@@ -43,10 +41,6 @@ class BackupController extends Controller
 
     public function upload(Request $request): RedirectResponse
     {
-        if ($this->backups->pending() !== null) {
-            return redirect()->route('backups.index')->with('error', __('backups.pending_exists'));
-        }
-
         $maxKb = max(1, (int) floor($this->backups->uploadLimitBytes() / 1024));
         $request->validate([
             'file' => ['required', 'file', 'max:'.$maxKb],
@@ -87,15 +81,12 @@ class BackupController extends Controller
 
     public function restorePrepare(BackupRestorePrepareRequest $request, string $backup): RedirectResponse
     {
-        if ($this->backups->pending() !== null) {
-            return redirect()->route('backups.index')->with('error', __('backups.pending_exists'));
-        }
-
         $this->backups->find($backup);
 
         $request->session()->put('backup_restore', [
             'name' => $backup,
             'reason' => trim((string) $request->validated('reason')),
+            'user_id' => (int) $request->user()->id,
             'expires_at' => now()->addMinutes(15)->getTimestamp(),
         ]);
 
@@ -104,14 +95,20 @@ class BackupController extends Controller
 
     public function restoreConfirmForm(string $backup): View|RedirectResponse
     {
-        if ($this->pending($backup) === null) {
+        $pending = $this->pending($backup);
+
+        if ($pending === null) {
             return redirect()
                 ->route('backups.restore', $backup)
                 ->with('error', __('backups.expired'));
         }
 
+        if ($this->wrongAccount($pending)) {
+            return redirect()->route('backups.index')->with('error', __('backups.same_account'));
+        }
+
         return view('backups.confirm', array_merge($this->restoreData($backup), [
-            'reason' => $this->pending($backup)['reason'],
+            'reason' => $pending['reason'],
         ]));
     }
 
@@ -125,71 +122,27 @@ class BackupController extends Controller
                 ->with('error', __('backups.expired'));
         }
 
-        $user = $request->user();
+        if ($this->wrongAccount($pending)) {
+            $request->session()->forget('backup_restore');
+
+            return redirect()->route('backups.index')->with('error', __('backups.same_account'));
+        }
+
         $request->session()->forget('backup_restore');
-        $this->backups->savePending([
-            'backup' => $backup,
-            'reason' => $pending['reason'],
-            'requested_by' => (int) $user->id,
-            'requested_name' => trim($user->name.' '.$user->last_name) ?: (string) $user->username,
-            'requested_at' => now()->format('Y-m-d H:i:s'),
-            'expires_at' => now()->addHours(4)->getTimestamp(),
-        ]);
-
-        return redirect()
-            ->route('backups.index')
-            ->with('success', __('backups.submitted'));
-    }
-
-    public function approveForm(): View|RedirectResponse
-    {
-        $pending = $this->backups->pending();
-
-        if ($pending === null) {
-            return redirect()->route('backups.index')->with('error', __('backups.expired'));
-        }
-
-        return view('backups.approve', array_merge($this->restoreData($pending['backup']), [
-            'pending' => $pending,
-            'isRequester' => (int) auth()->id() === (int) $pending['requested_by'],
-        ]));
-    }
-
-    public function approve(BackupRestoreApproveRequest $request): RedirectResponse
-    {
-        $pending = $this->backups->pending();
-
-        if ($pending === null) {
-            return redirect()->route('backups.index')->with('error', __('backups.expired'));
-        }
-
-        if ((int) $request->user()->id === (int) $pending['requested_by']) {
-            return redirect()->route('backups.approve')->with('error', __('backups.same_user'));
-        }
 
         set_time_limit(0);
 
         try {
-            $safety = $this->backups->restore($pending['backup'], $pending['reason']);
+            $safety = $this->backups->restore($backup, $pending['reason']);
         } catch (RuntimeException $exception) {
             report($exception);
-            $this->backups->clearPending();
 
             return redirect()->route('backups.index')->with('error', $exception->getMessage());
         }
 
-        $this->backups->clearPending();
-
         return redirect()
             ->route('backups.index')
             ->with('success', __('backups.restored', ['name' => $safety]));
-    }
-
-    public function cancelApproval(): RedirectResponse
-    {
-        $this->backups->clearPending();
-
-        return redirect()->route('backups.index')->with('success', __('backups.cancelled'));
     }
 
     /**
@@ -208,13 +161,13 @@ class BackupController extends Controller
     }
 
     /**
-     * @return array{name: string, reason: string, expires_at: int}|null
+     * @return array{name: string, reason: string, user_id: int, expires_at: int}|null
      */
     private function pending(string $backup): ?array
     {
         $pending = session('backup_restore');
 
-        if (! is_array($pending) || ($pending['name'] ?? null) !== $backup) {
+        if (! is_array($pending) || ($pending['name'] ?? null) !== $backup || ! isset($pending['user_id'])) {
             return null;
         }
 
@@ -225,5 +178,13 @@ class BackupController extends Controller
         }
 
         return $pending;
+    }
+
+    /**
+     * @param  array{name: string, reason: string, user_id: int, expires_at: int}  $pending
+     */
+    private function wrongAccount(array $pending): bool
+    {
+        return (int) auth()->id() !== (int) $pending['user_id'];
     }
 }

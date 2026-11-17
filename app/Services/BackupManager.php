@@ -266,52 +266,6 @@ class BackupManager
         File::delete($this->path($name));
     }
 
-    /**
-     * @param  array{backup: string, reason: string, requested_by: int, requested_name: string, requested_at: string, expires_at: int}  $pending
-     */
-    public function savePending(array $pending): void
-    {
-        File::put($this->pendingPath(), json_encode($pending, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) ?: '{}');
-    }
-
-    /**
-     * @return array{backup: string, reason: string, requested_by: int, requested_name: string, requested_at: string, expires_at: int}|null
-     */
-    public function pending(): ?array
-    {
-        $path = $this->pendingPath();
-
-        if (! is_file($path)) {
-            return null;
-        }
-
-        $decoded = json_decode((string) file_get_contents($path), true);
-
-        if (! is_array($decoded) || ! isset($decoded['backup'], $decoded['reason'], $decoded['requested_by'], $decoded['expires_at'])) {
-            File::delete($path);
-
-            return null;
-        }
-
-        if ((int) $decoded['expires_at'] < now()->getTimestamp() || ! $this->validName((string) $decoded['backup']) || ! is_file($this->directory().DIRECTORY_SEPARATOR.$decoded['backup'])) {
-            File::delete($path);
-
-            return null;
-        }
-
-        return $decoded;
-    }
-
-    public function clearPending(): void
-    {
-        File::delete($this->pendingPath());
-    }
-
-    private function pendingPath(): string
-    {
-        return $this->directory().DIRECTORY_SEPARATOR.'pending-restore.json';
-    }
-
     public function path(string $name): string
     {
         if (! $this->validName($name)) {
