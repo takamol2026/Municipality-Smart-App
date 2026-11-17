@@ -21,4 +21,11 @@ class DistrictFile extends Model
     {
         return $this->belongsTo(District::class);
     }
+
+    public function isImage(): bool
+    {
+        return in_array(strtolower(pathinfo((string) $this->location, PATHINFO_EXTENSION)), [
+            'jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg',
+        ], true);
+    }
 }

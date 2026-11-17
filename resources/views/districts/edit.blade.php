@@ -202,7 +202,15 @@
                                             <div class="d-flex flex-wrap gap-3 mb-3">
                                                 @foreach ($district->files as $file)
                                                     <div class="text-center">
-                                                        <img src="{{ asset('storage/'.$file->location) }}" alt="{{ $district->name }}" class="img-thumbnail d-block mb-2" style="width: 120px; height: 120px; object-fit: cover;">
+                                                        @if ($file->isImage())
+                                                            <img src="{{ asset('storage/'.$file->location) }}" alt="{{ $district->name }}" class="img-thumbnail d-block mb-2" style="width: 120px; height: 120px; object-fit: cover;">
+                                                        @else
+                                                            <div class="border rounded px-3 py-3 mb-2 d-flex flex-column align-items-center gap-1" style="width: 140px;">
+                                                                <i class="bx bxs-file-pdf fs-1 text-danger"></i>
+                                                                <span class="small text-break">{{ basename($file->location) }}</span>
+                                                                <a href="{{ route('districts.files.download', [$district, $file]) }}" class="btn btn-sm btn-primary">{{ __('common.download') }}</a>
+                                                            </div>
+                                                        @endif
                                                         <button type="submit" form="delete-district-file-{{ $file->id }}" class="btn btn-sm btn-danger" onclick="return confirm(@json(__('common.delete_image_confirm')))">{{ __('common.delete') }}</button>
                                                     </div>
                                                 @endforeach
