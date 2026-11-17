@@ -6,8 +6,10 @@ use App\Enums\Language;
 use App\Enums\RecordStatus;
 use App\Models\HistoricalAttraction;
 use App\Models\HistoricalAttractionCategory;
+use App\Support\StoredImage;
 use Database\Seeders\Concerns\UpsertsSeed;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 
 class HistoricalAttractionSeeder extends Seeder
@@ -31,7 +33,7 @@ class HistoricalAttractionSeeder extends Seeder
                 throw new RuntimeException('ابتدا HistoricalAttractionCategorySeeder را اجرا کنید.');
             }
 
-            $this->upsert(HistoricalAttraction::class, ['slug' => "historical-{$number}"], [
+            $values = [
                 'historical_attraction_category_id' => $categoryId,
                 'name' => $attraction['name'],
                 'lang' => Language::Dari,
@@ -45,7 +47,15 @@ class HistoricalAttractionSeeder extends Seeder
                 'status' => RecordStatus::Active,
                 'sort_order' => $number,
                 'user_id' => $userId,
-            ]);
+            ];
+
+            $image = $this->storeImage($number);
+
+            if ($image) {
+                $values['image'] = $image;
+            }
+
+            $this->upsert(HistoricalAttraction::class, ['slug' => "historical-{$number}"], $values);
         }
 
         HistoricalAttraction::query()
@@ -54,6 +64,27 @@ class HistoricalAttractionSeeder extends Seeder
                 range(1, count($attractions))
             ))
             ->delete();
+    }
+
+    /**
+     * عکس همان بنا را از database/seeders/images روی دیسک public می‌گذارد.
+     * شماره‌های ۹، ۱۰ و ۱۳ عکس آزادِ قابل‌اعتماد ندارند و خالی می‌مانند.
+     */
+    private function storeImage(int $number): ?string
+    {
+        $filename = "historical-{$number}.jpg";
+        $source = database_path('seeders/images/historical-attractions/'.$filename);
+
+        if (! is_file($source)) {
+            return null;
+        }
+
+        $relative = 'historical-attractions/'.$filename;
+        $disk = Storage::disk('public');
+        $disk->put($relative, file_get_contents($source));
+        StoredImage::compressFile($disk->path($relative));
+
+        return $relative;
     }
 
     /**
