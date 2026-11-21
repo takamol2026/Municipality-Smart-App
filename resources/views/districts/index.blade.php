@@ -224,8 +224,16 @@
                                                     <div class="d-flex flex-wrap gap-3">
                                                         @foreach ($district->files as $file)
                                                             <div class="d-flex flex-column align-items-start gap-2">
-                                                                <img src="{{ asset('storage/'.$file->location) }}" alt="{{ $district->name }}" class="img-thumbnail" style="width: 140px; height: 140px; object-fit: cover;">
-                                                                <a href="{{ route('districts.files.download', [$district, $file]) }}" class="btn btn-sm btn-primary">{{ __('common.download_image') }}</a>
+                                                                @if ($file->isImage())
+                                                                    <img src="{{ asset('storage/'.$file->location) }}" alt="{{ $district->name }}" class="img-thumbnail" style="width: 140px; height: 140px; object-fit: cover;">
+                                                                    <a href="{{ route('districts.files.download', [$district, $file]) }}" class="btn btn-sm btn-primary">{{ __('common.download_image') }}</a>
+                                                                @else
+                                                                    <div class="border rounded px-3 py-2 d-flex align-items-center gap-2">
+                                                                        <i class="bx bxs-file-pdf fs-3 text-danger"></i>
+                                                                        <span>{{ basename($file->location) }}</span>
+                                                                    </div>
+                                                                    <a href="{{ route('districts.files.download', [$district, $file]) }}" class="btn btn-sm btn-primary">{{ __('common.download') }}</a>
+                                                                @endif
                                                             </div>
                                                         @endforeach
                                                     </div>
