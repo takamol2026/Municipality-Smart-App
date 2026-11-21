@@ -22,7 +22,9 @@
                     <h5 class="alert-heading">{{ __('backups.pending_title') }}</h5>
                     <p class="mb-2">{{ __('backups.pending_body') }}</p>
                     <p class="mb-2">{{ __('backups.requested_by') }}: {{ $pending['requested_name'] }} — {{ $pending['backup'] }}</p>
+                    @allows('backups', 'update')
                     <a href="{{ route('backups.approve') }}" class="btn btn-sm btn-danger">{{ __('backups.review_request') }}</a>
+                    @endallows
                 </div>
             @endif
 
@@ -37,13 +39,16 @@
                         <div class="col-md-3"><div class="border rounded p-3"><div class="text-muted">{{ __('backups.files') }}</div><div class="fs-4">{{ number_format($current['files_count']) }}</div><div class="text-muted">{{ \App\Services\BackupManager::humanSize($current['files_bytes']) }}</div></div></div>
                         <div class="col-md-3"><div class="border rounded p-3"><div class="text-muted">{{ __('backups.database_size') }}</div><div class="fs-4">{{ \App\Services\BackupManager::humanSize($current['database_bytes']) }}</div></div></div>
                     </div>
+                    @allows('backups', 'create')
                     <form action="{{ route('backups.store') }}" method="POST" class="mt-4">
                         @csrf
                         <p class="text-muted">{{ __('backups.create_help') }}</p>
                         <p class="text-muted">{{ __('backups.daily_help') }}</p>
                         <button type="submit" class="btn btn-primary">{{ __('backups.create') }}</button>
                     </form>
+                    @endallows
                     <hr>
+                    @allows('backups', 'create')
                     <form action="{{ route('backups.upload') }}" method="POST" enctype="multipart/form-data">
                         @csrf
                         <label for="file" class="form-label">{{ __('backups.upload') }}</label>
@@ -55,6 +60,7 @@
                         @enderror
                         <button type="submit" class="btn btn-danger mt-3">{{ __('backups.upload') }}</button>
                     </form>
+                    @endallows
                 </div>
             </div>
 
@@ -86,12 +92,16 @@
                                         <td>
                                             <div class="d-flex flex-wrap gap-2">
                                                 <a href="{{ route('backups.download', $backup['name']) }}" class="btn btn-sm btn-primary">{{ __('backups.download') }}</a>
+                                                @allows('backups', 'update')
                                                 <a href="{{ route('backups.restore', $backup['name']) }}" class="btn btn-sm btn-danger">{{ __('backups.restore') }}</a>
+                                                @endallows
+                                                @allows('backups', 'delete')
                                                 <form action="{{ route('backups.destroy', $backup['name']) }}" method="POST" onsubmit="return confirm(@json(__('backups.delete_confirm')))">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-sm btn-light">{{ __('backups.delete') }}</button>
                                                 </form>
+                                                @endallows
                                             </div>
                                         </td>
                                     </tr>

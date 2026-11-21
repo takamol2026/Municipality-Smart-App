@@ -10,6 +10,7 @@ use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 
@@ -29,6 +30,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::defaultView('pagination.bootstrap');
+
+        Blade::if('allows', function (string $module, string $action): bool {
+            $user = auth()->user();
+
+            return $user !== null && $user->allows($module, $action);
+        });
 
         if (! app()->runningInConsole()) {
             app()->terminating(function () {

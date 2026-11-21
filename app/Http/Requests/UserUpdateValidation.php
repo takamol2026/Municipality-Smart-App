@@ -2,12 +2,14 @@
 
 namespace App\Http\Requests;
 
+use App\Http\Requests\Concerns\ValidatesAccountAccess;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
 class UserUpdateValidation extends FormRequest
 {
+    use ValidatesAccountAccess;
     public function authorize(): bool
     {
         return true;
@@ -26,6 +28,7 @@ class UserUpdateValidation extends FormRequest
             'username' => ['required', 'string', 'min:3', 'max:50', 'regex:/^[A-Za-z0-9._-]+$/', Rule::unique('users', 'username')->ignore($this->route('user'))],
             'password' => ['nullable', 'confirmed', Password::min(8)],
             'status' => ['required', 'in:active,inactive'],
+            ...$this->accountAccessRules(),
         ];
     }
 
@@ -46,6 +49,7 @@ class UserUpdateValidation extends FormRequest
             'password.confirmed' => 'تکرار رمز عبور یکسان نیست.',
             'password.min' => 'رمز عبور حداقل ۸ حرف باشد.',
             'status.required' => 'وضعیت را انتخاب کنید.',
+            ...$this->accountAccessMessages(),
         ];
     }
 }

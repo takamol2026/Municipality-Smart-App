@@ -77,9 +77,11 @@
             <div class="card">
                 <div class="card-header d-flex align-items-center justify-content-between">
                     <h5 class="card-title mb-0">{{ __('districts.title') }}</h5>
+                    @allows('districts', 'create')
                     <a href="{{ route('districts.create') }}" class="btn btn-primary btn-sm">
                         <i class="bx bx-plus"></i> {{ __('districts.create') }}
                     </a>
+                    @endallows
                 </div>
                 <div class="card-body">
                     @if (session('success'))
@@ -124,12 +126,16 @@
                                         <td>
                                             <div class="d-flex flex-wrap gap-2">
                                                 <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#districtModal{{ $district->id }}">{{ __('common.show') }}</button>
+                                                @allows('districts', 'update')
                                                 <a href="{{ route('districts.edit', $district) }}" class="btn btn-sm btn-primary">{{ __('common.edit') }}</a>
+                                                @endallows
+                                                @allows('districts', 'delete')
                                                 <form action="{{ route('districts.destroy', $district) }}" method="POST" onsubmit="return confirm(@json(__('districts.delete_confirm')))">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-sm btn-danger">{{ __('common.delete') }}</button>
                                                 </form>
+                                                @endallows
                                             </div>
                                         </td>
                                     </tr>

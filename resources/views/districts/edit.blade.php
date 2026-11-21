@@ -203,7 +203,9 @@
                                                 @foreach ($district->files as $file)
                                                     <div class="text-center">
                                                         <img src="{{ asset('storage/'.$file->location) }}" alt="{{ $district->name }}" class="img-thumbnail d-block mb-2" style="width: 120px; height: 120px; object-fit: cover;">
+                                                        @allows('districts', 'delete')
                                                         <button type="submit" form="delete-district-file-{{ $file->id }}" class="btn btn-sm btn-danger" onclick="return confirm(@json(__('common.delete_image_confirm')))">{{ __('common.delete') }}</button>
+                                                        @endallows
                                                     </div>
                                                 @endforeach
                                             </div>

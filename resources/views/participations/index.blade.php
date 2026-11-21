@@ -128,9 +128,11 @@
                                                 <button type="button" class="btn btn-sm btn-info btn-icon" data-bs-toggle="modal" data-bs-target="#participationModal{{ $participation->id }}" title="{{ __('common.show') }}" aria-label="{{ __('common.show') }}">
                                                     <i class="ri-eye-line"></i>
                                                 </button>
+                                                @allows('participations', 'update')
                                                 <button type="button" class="btn btn-sm btn-primary btn-icon" data-bs-toggle="modal" data-bs-target="#participationStatusModal{{ $participation->id }}" title="{{ __('participations.change_status') }}" aria-label="{{ __('participations.change_status') }}">
                                                     <i class="ri-exchange-line"></i>
                                                 </button>
+                                                @endallows
                                             </div>
                                         </td>
                                     </tr>

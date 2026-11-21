@@ -77,9 +77,11 @@
             <div class="card">
                 <div class="card-header d-flex align-items-center justify-content-between">
                     <h5 class="card-title mb-0">{{ __('historical_attractions.title') }}</h5>
+                    @allows('historical-attractions', 'create')
                     <a href="{{ route('historical-attractions.create') }}" class="btn btn-primary btn-sm">
                         <i class="bx bx-plus"></i> {{ __('historical_attractions.create_short') }}
                     </a>
+                    @endallows
                 </div>
                 <div class="card-body">
                     @if (session('success'))
@@ -126,12 +128,16 @@
                                         <td>
                                             <div class="d-flex flex-wrap gap-2">
                                                 <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#attractionModal{{ $attraction->id }}">{{ __('common.show') }}</button>
+                                                @allows('historical-attractions', 'update')
                                                 <a href="{{ route('historical-attractions.edit', $attraction) }}" class="btn btn-sm btn-primary">{{ __('common.edit') }}</a>
+                                                @endallows
+                                                @allows('historical-attractions', 'delete')
                                                 <form action="{{ route('historical-attractions.destroy', $attraction) }}" method="POST" onsubmit="return confirm(@json(__('historical_attractions.delete_confirm')))">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-sm btn-danger">{{ __('common.delete') }}</button>
                                                 </form>
+                                                @endallows
                                             </div>
                                         </td>
                                     </tr>

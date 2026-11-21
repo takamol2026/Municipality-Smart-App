@@ -77,9 +77,11 @@
             <div class="card">
                 <div class="card-header d-flex align-items-center justify-content-between">
                     <h5 class="card-title mb-0">{{ __('rentals.title') }}</h5>
+                    @allows('rentals', 'create')
                     <a href="{{ route('rentals.create') }}" class="btn btn-primary btn-sm">
                         <i class="bx bx-plus"></i> {{ __('rentals.create') }}
                     </a>
+                    @endallows
                 </div>
                 <div class="card-body">
                     @if (session('success'))
@@ -126,12 +128,16 @@
                                         <td>
                                             <div class="d-flex flex-wrap gap-2">
                                                 <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#rentalModal{{ $rental->id }}">{{ __('common.show') }}</button>
+                                                @allows('rentals', 'update')
                                                 <a href="{{ route('rentals.edit', $rental) }}" class="btn btn-sm btn-primary">{{ __('common.edit') }}</a>
+                                                @endallows
+                                                @allows('rentals', 'delete')
                                                 <form action="{{ route('rentals.destroy', $rental) }}" method="POST" onsubmit="return confirm(@json(__('rentals.delete_confirm')))">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-sm btn-danger">{{ __('common.delete') }}</button>
                                                 </form>
+                                                @endallows
                                             </div>
                                         </td>
                                     </tr>

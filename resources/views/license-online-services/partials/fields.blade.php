@@ -133,7 +133,9 @@
                                 </div>
                                 <div class="d-flex gap-2">
                                     <a href="{{ route('license-online-services.files.download', [$service, $file]) }}" class="btn btn-sm btn-primary">{{ __('common.download') }}</a>
+                                    @allows('license-online-services', 'delete')
                                     <button type="submit" form="delete-license-file-{{ $file->id }}" class="btn btn-sm btn-danger" onclick="return confirm(@json(__('license_online_services.delete_file_confirm')))">{{ __('common.delete') }}</button>
+                                    @endallows
                                 </div>
                             </div>
                         @endforeach

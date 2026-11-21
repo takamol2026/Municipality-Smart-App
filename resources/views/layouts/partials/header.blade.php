@@ -1,30 +1,42 @@
 @php
     $authUser = auth()->user();
-    $headerLatest = collect()
-        ->concat(\App\Models\Complaint::query()->latest('id')->limit(3)->get()->map(fn ($item) => [
+    $can = fn (string $module, string $action = 'view'): bool => (bool) $authUser?->allows($module, $action);
+    $headerLatest = collect();
+
+    if ($can('complaints')) {
+        $headerLatest = $headerLatest->concat(\App\Models\Complaint::query()->latest('id')->limit(3)->get()->map(fn ($item) => [
             'title' => $item->title,
             'type' => __('sidebar.complaints'),
             'status' => $item->status?->label(),
             'url' => route('complaints.index', ['name' => $item->title]),
             'icon' => 'bx bx-message-error',
             'at' => $item->created_at,
-        ]))
-        ->concat(\App\Models\Participation::query()->latest('id')->limit(3)->get()->map(fn ($item) => [
+        ]));
+    }
+
+    if ($can('participations')) {
+        $headerLatest = $headerLatest->concat(\App\Models\Participation::query()->latest('id')->limit(3)->get()->map(fn ($item) => [
             'title' => $item->title,
             'type' => __('sidebar.participations'),
             'status' => $item->status?->label(),
             'url' => route('participations.index', ['name' => $item->title]),
             'icon' => 'bx bx-group',
             'at' => $item->created_at,
-        ]))
-        ->concat(\App\Models\Suggestion::query()->latest('id')->limit(3)->get()->map(fn ($item) => [
+        ]));
+    }
+
+    if ($can('suggestions')) {
+        $headerLatest = $headerLatest->concat(\App\Models\Suggestion::query()->latest('id')->limit(3)->get()->map(fn ($item) => [
             'title' => $item->title,
             'type' => __('sidebar.suggestions'),
             'status' => $item->status?->label(),
             'url' => route('suggestions.index', ['name' => $item->title]),
             'icon' => 'bx bx-bulb',
             'at' => $item->created_at,
-        ]))
+        ]));
+    }
+
+    $headerLatest = $headerLatest
         ->sortByDesc(fn ($item) => $item['at']?->getTimestamp() ?? 0)
         ->take(3)
         ->values();

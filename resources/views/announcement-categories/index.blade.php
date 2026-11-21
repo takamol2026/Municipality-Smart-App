@@ -77,9 +77,11 @@
             <div class="card">
                 <div class="card-header d-flex align-items-center justify-content-between">
                     <h5 class="card-title mb-0">{{ __('common.categories') }}</h5>
+                    @allows('announcement-categories', 'create')
                     <a href="{{ route('announcement-categories.create') }}" class="btn btn-primary btn-sm">
                         <i class="bx bx-plus"></i> {{ __('common.categories_create') }}
                     </a>
+                    @endallows
                 </div>
                 <div class="card-body">
                     @if (session('success'))
@@ -129,12 +131,16 @@
                                         <td>
                                             <div class="d-flex flex-wrap gap-2">
                                                 <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#categoryModal{{ $category->id }}">{{ __('common.show') }}</button>
+                                                @allows('announcement-categories', 'update')
                                                 <a href="{{ route('announcement-categories.edit', $category) }}" class="btn btn-sm btn-primary">{{ __('common.edit') }}</a>
+                                                @endallows
+                                                @allows('announcement-categories', 'delete')
                                                 <form action="{{ route('announcement-categories.destroy', $category) }}" method="POST" onsubmit="return confirm(@json(__('common.delete_category_confirm')))">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-sm btn-danger">{{ __('common.delete') }}</button>
                                                 </form>
+                                                @endallows
                                             </div>
                                         </td>
                                     </tr>

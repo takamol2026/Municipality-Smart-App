@@ -47,9 +47,11 @@
             <div class="card">
                 <div class="card-header d-flex align-items-center justify-content-between">
                     <h5 class="card-title mb-0">{{ __('safaei.title') }}</h5>
+                    @allows('safaei', 'create')
                     <a href="{{ route('safaei.create') }}" class="btn btn-primary btn-sm">
                         <i class="bx bx-plus"></i> {{ __('safaei.create_short') }}
                     </a>
+                    @endallows
                 </div>
                 <div class="card-body">
                     @if (session('success'))
@@ -80,12 +82,16 @@
                                         <td>
                                             <div class="d-flex flex-wrap gap-2">
                                                 <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#safaeiModal{{ $item->id }}">{{ __('common.show') }}</button>
+                                                @allows('safaei', 'update')
                                                 <a href="{{ route('safaei.edit', $item) }}" class="btn btn-sm btn-primary">{{ __('common.edit') }}</a>
+                                                @endallows
+                                                @allows('safaei', 'delete')
                                                 <form action="{{ route('safaei.destroy', $item) }}" method="POST" onsubmit="return confirm(@json(__('safaei.delete_confirm')))">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-sm btn-danger">{{ __('common.delete') }}</button>
                                                 </form>
+                                                @endallows
                                             </div>
                                         </td>
                                     </tr>

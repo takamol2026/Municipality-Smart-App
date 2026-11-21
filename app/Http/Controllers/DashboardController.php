@@ -30,6 +30,7 @@ class DashboardController extends Controller
                 'count' => User::count(),
                 'icon' => 'bx bx-user-circle',
                 'color' => 'primary',
+                'module' => 'users',
                 'route' => route('users.index'),
                 'sparkline' => $this->monthlyCounts(User::class),
             ],
@@ -39,6 +40,7 @@ class DashboardController extends Controller
                 'count' => Project::count(),
                 'icon' => 'bx bx-briefcase',
                 'color' => 'success',
+                'module' => 'projects',
                 'route' => route('projects.index'),
                 'sparkline' => $this->monthlyCounts(Project::class),
             ],
@@ -48,6 +50,7 @@ class DashboardController extends Controller
                 'count' => Announcement::count(),
                 'icon' => 'bx bx-news',
                 'color' => 'warning',
+                'module' => 'announcements',
                 'route' => route('announcements.index'),
                 'sparkline' => $this->monthlyCounts(Announcement::class),
             ],
@@ -57,6 +60,7 @@ class DashboardController extends Controller
                 'count' => MapLocation::count(),
                 'icon' => 'bx bx-map',
                 'color' => 'info',
+                'module' => 'map-locations',
                 'route' => route('map-locations.index'),
                 'sparkline' => $this->monthlyCounts(MapLocation::class),
             ],
@@ -67,48 +71,56 @@ class DashboardController extends Controller
                 'label' => __('sidebar.districts'),
                 'count' => District::count(),
                 'color' => 'primary',
+                'module' => 'districts',
                 'route' => route('districts.index'),
             ],
             [
                 'label' => __('sidebar.urban_services'),
                 'count' => UrbanService::count(),
                 'color' => 'secondary',
+                'module' => 'urban-services',
                 'route' => route('urban-services.index'),
             ],
             [
                 'label' => __('sidebar.historical'),
                 'count' => HistoricalAttraction::count(),
                 'color' => 'warning',
+                'module' => 'historical-attractions',
                 'route' => route('historical-attractions.index'),
             ],
             [
                 'label' => __('sidebar.scholars'),
                 'count' => Scholar::count(),
                 'color' => 'success',
+                'module' => 'scholars',
                 'route' => route('scholars.index'),
             ],
             [
                 'label' => __('sidebar.rentals'),
                 'count' => Rental::count(),
                 'color' => 'info',
+                'module' => 'rentals',
                 'route' => route('rentals.index'),
             ],
             [
                 'label' => __('sidebar.safaei'),
                 'count' => SafaeiPhoto::count(),
                 'color' => 'danger',
+                'module' => 'safaei',
                 'route' => route('safaei.index'),
             ],
             [
                 'label' => __('sidebar.license_online_services'),
                 'count' => LicenseOnlineService::count(),
                 'color' => 'primary',
+                'module' => 'license-online-services',
                 'route' => route('license-online-services.index'),
             ],
             [
                 'label' => __('sidebar.social_links'),
                 'count' => SocialLink::count(),
                 'color' => 'info',
+                'module' => 'social-links',
                 'route' => route('social-links.index'),
             ],
         ];
@@ -177,11 +189,13 @@ class DashboardController extends Controller
             ],
         ];
 
-        $recentAudits = AuditLog::query()
-            ->with('user')
-            ->latest('id')
-            ->limit(8)
-            ->get();
+        $visible = fn (array $item): bool => (bool) auth()->user()?->allows($item['module'], 'view');
+        $stats = array_values(array_filter($stats, $visible));
+        $tiles = array_values(array_filter($tiles, $visible));
+
+        $recentAudits = auth()->user()?->allows('audit-logs', 'view')
+            ? AuditLog::query()->with('user')->latest('id')->limit(8)->get()
+            : collect();
 
         return view('dashboard', compact('stats', 'tiles', 'moduleChart', 'projectStatusChart', 'monthlyChart', 'recentAudits'));
     }

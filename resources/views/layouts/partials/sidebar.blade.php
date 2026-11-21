@@ -10,15 +10,16 @@
         return false;
     };
     $authUser = auth()->user();
-    $reviewingComplaints = \App\Models\Complaint::query()
-        ->where('status', \App\Enums\ComplaintStatus::Reviewing)
-        ->count();
-    $reviewingParticipations = \App\Models\Participation::query()
-        ->where('status', \App\Enums\ParticipationStatus::Reviewing)
-        ->count();
-    $reviewingSuggestions = \App\Models\Suggestion::query()
-        ->where('status', \App\Enums\SuggestionStatus::Reviewing)
-        ->count();
+    $can = fn (string $module, string $action = 'view'): bool => (bool) $authUser?->allows($module, $action);
+    $reviewingComplaints = $can('complaints')
+        ? \App\Models\Complaint::query()->where('status', \App\Enums\ComplaintStatus::Reviewing)->count()
+        : 0;
+    $reviewingParticipations = $can('participations')
+        ? \App\Models\Participation::query()->where('status', \App\Enums\ParticipationStatus::Reviewing)->count()
+        : 0;
+    $reviewingSuggestions = $can('suggestions')
+        ? \App\Models\Suggestion::query()->where('status', \App\Enums\SuggestionStatus::Reviewing)->count()
+        : 0;
 @endphp
 
 <div class="app-menu navbar-menu">
@@ -54,6 +55,7 @@
                 </li>
 
                 {{-- مناطق --}}
+                @if ($can('districts', 'view') || $can('districts', 'create'))
                 <li class="nav-item">
                     <a href="#sidebarDistricts" class="nav-link menu-link {{ $isActive('districts') ? '' : 'collapsed' }}"
                        data-bs-toggle="collapse" role="button"
@@ -63,18 +65,24 @@
                     </a>
                     <div class="collapse menu-dropdown {{ $isActive('districts') ? 'show' : '' }}" id="sidebarDistricts">
                         <ul class="nav nav-sm flex-column">
+                            @if ($can('districts', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('districts.create') }}" class="nav-link {{ request()->routeIs('districts.create') ? 'active' : '' }}">{{ __('sidebar.districts_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('districts', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('districts.index') }}" class="nav-link {{ request()->routeIs('districts.index') ? 'active' : '' }}">{{ __('sidebar.districts_list') }}</a>
                             </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
+                @endif
 
                 {{-- خدمات شهری --}}
                 @php $urbanOpen = $groupActive(['urban-services', 'urban-service-categories']); @endphp
+                @if ($can('urban-services', 'view') || $can('urban-services', 'create') || $can('urban-service-categories', 'view') || $can('urban-service-categories', 'create'))
                 <li class="nav-item">
                     <a href="#sidebarUrbanServices" class="nav-link menu-link {{ $urbanOpen ? '' : 'collapsed' }}"
                        data-bs-toggle="collapse" role="button"
@@ -84,24 +92,34 @@
                     </a>
                     <div class="collapse menu-dropdown {{ $urbanOpen ? 'show' : '' }}" id="sidebarUrbanServices">
                         <ul class="nav nav-sm flex-column">
+                            @if ($can('urban-services', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('urban-services.create') }}" class="nav-link {{ request()->routeIs('urban-services.create') ? 'active' : '' }}">{{ __('sidebar.services_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('urban-services', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('urban-services.index') }}" class="nav-link {{ request()->routeIs('urban-services.index') ? 'active' : '' }}">{{ __('sidebar.services_list') }}</a>
                             </li>
+                            @endif
+                            @if ($can('urban-service-categories', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('urban-service-categories.create') }}" class="nav-link {{ request()->routeIs('urban-service-categories.create') ? 'active' : '' }}">{{ __('sidebar.categories_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('urban-service-categories', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('urban-service-categories.index') }}" class="nav-link {{ request()->routeIs('urban-service-categories.index') ? 'active' : '' }}">{{ __('sidebar.categories') }}</a>
                             </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
+                @endif
 
                 {{-- جاذبه‌های تاریخی --}}
                 @php $historicalOpen = $groupActive(['historical-attractions', 'historical-attraction-categories']); @endphp
+                @if ($can('historical-attractions', 'view') || $can('historical-attractions', 'create') || $can('historical-attraction-categories', 'view') || $can('historical-attraction-categories', 'create'))
                 <li class="nav-item">
                     <a href="#sidebarHistorical" class="nav-link menu-link {{ $historicalOpen ? '' : 'collapsed' }}"
                        data-bs-toggle="collapse" role="button"
@@ -111,23 +129,33 @@
                     </a>
                     <div class="collapse menu-dropdown {{ $historicalOpen ? 'show' : '' }}" id="sidebarHistorical">
                         <ul class="nav nav-sm flex-column">
+                            @if ($can('historical-attractions', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('historical-attractions.create') }}" class="nav-link {{ request()->routeIs('historical-attractions.create') ? 'active' : '' }}">{{ __('sidebar.attractions_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('historical-attractions', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('historical-attractions.index') }}" class="nav-link {{ request()->routeIs('historical-attractions.index') ? 'active' : '' }}">{{ __('sidebar.attractions_list') }}</a>
                             </li>
+                            @endif
+                            @if ($can('historical-attraction-categories', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('historical-attraction-categories.create') }}" class="nav-link {{ request()->routeIs('historical-attraction-categories.create') ? 'active' : '' }}">{{ __('sidebar.categories_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('historical-attraction-categories', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('historical-attraction-categories.index') }}" class="nav-link {{ request()->routeIs('historical-attraction-categories.index') ? 'active' : '' }}">{{ __('sidebar.categories') }}</a>
                             </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
+                @endif
 
                 {{-- علما --}}
+                @if ($can('scholars', 'view') || $can('scholars', 'create'))
                 <li class="nav-item">
                     <a href="#sidebarScholars" class="nav-link menu-link {{ $isActive('scholars') ? '' : 'collapsed' }}"
                        data-bs-toggle="collapse" role="button"
@@ -137,18 +165,24 @@
                     </a>
                     <div class="collapse menu-dropdown {{ $isActive('scholars') ? 'show' : '' }}" id="sidebarScholars">
                         <ul class="nav nav-sm flex-column">
+                            @if ($can('scholars', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('scholars.create') }}" class="nav-link {{ request()->routeIs('scholars.create') ? 'active' : '' }}">{{ __('sidebar.scholars_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('scholars', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('scholars.index') }}" class="nav-link {{ request()->routeIs('scholars.index') ? 'active' : '' }}">{{ __('sidebar.scholars_list') }}</a>
                             </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
+                @endif
 
                 {{-- اطلاعیه‌ها --}}
                 @php $announcementsOpen = $groupActive(['announcements', 'announcement-categories']); @endphp
+                @if ($can('announcements', 'view') || $can('announcements', 'create') || $can('announcement-categories', 'view') || $can('announcement-categories', 'create'))
                 <li class="nav-item">
                     <a href="#sidebarAnnouncements" class="nav-link menu-link {{ $announcementsOpen ? '' : 'collapsed' }}"
                        data-bs-toggle="collapse" role="button"
@@ -158,24 +192,34 @@
                     </a>
                     <div class="collapse menu-dropdown {{ $announcementsOpen ? 'show' : '' }}" id="sidebarAnnouncements">
                         <ul class="nav nav-sm flex-column">
+                            @if ($can('announcements', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('announcements.create') }}" class="nav-link {{ request()->routeIs('announcements.create') ? 'active' : '' }}">{{ __('sidebar.announcements_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('announcements', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('announcements.index') }}" class="nav-link {{ request()->routeIs('announcements.index') ? 'active' : '' }}">{{ __('sidebar.announcements_list') }}</a>
                             </li>
+                            @endif
+                            @if ($can('announcement-categories', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('announcement-categories.create') }}" class="nav-link {{ request()->routeIs('announcement-categories.create') ? 'active' : '' }}">{{ __('sidebar.categories_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('announcement-categories', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('announcement-categories.index') }}" class="nav-link {{ request()->routeIs('announcement-categories.index') ? 'active' : '' }}">{{ __('sidebar.categories') }}</a>
                             </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
+                @endif
 
                 {{-- پروژه‌ها --}}
                 @php $projectsOpen = $groupActive(['projects', 'project-categories']); @endphp
+                @if ($can('projects', 'view') || $can('projects', 'create') || $can('project-categories', 'view') || $can('project-categories', 'create'))
                 <li class="nav-item">
                     <a href="#sidebarProjects" class="nav-link menu-link {{ $projectsOpen ? '' : 'collapsed' }}"
                        data-bs-toggle="collapse" role="button"
@@ -185,24 +229,34 @@
                     </a>
                     <div class="collapse menu-dropdown {{ $projectsOpen ? 'show' : '' }}" id="sidebarProjects">
                         <ul class="nav nav-sm flex-column">
+                            @if ($can('projects', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('projects.create') }}" class="nav-link {{ request()->routeIs('projects.create') ? 'active' : '' }}">{{ __('sidebar.projects_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('projects', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('projects.index') }}" class="nav-link {{ request()->routeIs('projects.index') ? 'active' : '' }}">{{ __('sidebar.projects_list') }}</a>
                             </li>
+                            @endif
+                            @if ($can('project-categories', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('project-categories.create') }}" class="nav-link {{ request()->routeIs('project-categories.create') ? 'active' : '' }}">{{ __('sidebar.categories_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('project-categories', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('project-categories.index') }}" class="nav-link {{ request()->routeIs('project-categories.index') ? 'active' : '' }}">{{ __('sidebar.categories') }}</a>
                             </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
+                @endif
 
                 {{-- نقشه --}}
                 @php $mapOpen = $groupActive(['map-locations', 'map-categories']); @endphp
+                @if ($can('map-locations', 'view') || $can('map-locations', 'create') || $can('map-categories', 'view') || $can('map-categories', 'create'))
                 <li class="nav-item">
                     <a href="#sidebarMapLocations" class="nav-link menu-link {{ $mapOpen ? '' : 'collapsed' }}"
                        data-bs-toggle="collapse" role="button"
@@ -212,24 +266,34 @@
                     </a>
                     <div class="collapse menu-dropdown {{ $mapOpen ? 'show' : '' }}" id="sidebarMapLocations">
                         <ul class="nav nav-sm flex-column">
+                            @if ($can('map-locations', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('map-locations.create') }}" class="nav-link {{ request()->routeIs('map-locations.create') ? 'active' : '' }}">{{ __('sidebar.locations_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('map-locations', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('map-locations.index') }}" class="nav-link {{ request()->routeIs('map-locations.index') ? 'active' : '' }}">{{ __('sidebar.locations_list') }}</a>
                             </li>
+                            @endif
+                            @if ($can('map-categories', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('map-categories.create') }}" class="nav-link {{ request()->routeIs('map-categories.create') ? 'active' : '' }}">{{ __('sidebar.categories_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('map-categories', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('map-categories.index') }}" class="nav-link {{ request()->routeIs('map-categories.index') ? 'active' : '' }}">{{ __('sidebar.categories') }}</a>
                             </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
+                @endif
 
                 {{-- اجاره --}}
                 @php $rentalsOpen = $groupActive(['rentals', 'rental-categories']); @endphp
+                @if ($can('rentals', 'view') || $can('rentals', 'create') || $can('rental-categories', 'view') || $can('rental-categories', 'create'))
                 <li class="nav-item">
                     <a href="#sidebarRentals" class="nav-link menu-link {{ $rentalsOpen ? '' : 'collapsed' }}"
                        data-bs-toggle="collapse" role="button"
@@ -239,22 +303,32 @@
                     </a>
                     <div class="collapse menu-dropdown {{ $rentalsOpen ? 'show' : '' }}" id="sidebarRentals">
                         <ul class="nav nav-sm flex-column">
+                            @if ($can('rentals', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('rentals.create') }}" class="nav-link {{ request()->routeIs('rentals.create') ? 'active' : '' }}">{{ __('sidebar.rentals_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('rentals', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('rentals.index') }}" class="nav-link {{ request()->routeIs('rentals.index') ? 'active' : '' }}">{{ __('sidebar.rentals_list') }}</a>
                             </li>
+                            @endif
+                            @if ($can('rental-categories', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('rental-categories.create') }}" class="nav-link {{ request()->routeIs('rental-categories.create') ? 'active' : '' }}">{{ __('sidebar.categories_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('rental-categories', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('rental-categories.index') }}" class="nav-link {{ request()->routeIs('rental-categories.index') ? 'active' : '' }}">{{ __('sidebar.categories') }}</a>
                             </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
+                @endif
 
+                @if ($can('organization-charts', 'view') || $can('organization-charts', 'create'))
                 <li class="nav-item">
                     <a href="#sidebarOrganizationCharts" class="nav-link menu-link {{ $isActive('organization-charts') ? '' : 'collapsed' }}"
                        data-bs-toggle="collapse" role="button"
@@ -264,37 +338,49 @@
                     </a>
                     <div class="collapse menu-dropdown {{ $isActive('organization-charts') ? 'show' : '' }}" id="sidebarOrganizationCharts">
                         <ul class="nav nav-sm flex-column">
+                            @if ($can('organization-charts', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('organization-charts.create') }}" class="nav-link {{ request()->routeIs('organization-charts.create') ? 'active' : '' }}">{{ __('sidebar.organization_chart_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('organization-charts', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('organization-charts.index') }}" class="nav-link {{ request()->routeIs('organization-charts.index') ? 'active' : '' }}">{{ __('sidebar.organization_chart_list') }}</a>
                             </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
+                @endif
 
+                @if ($can('complaints'))
                 <li class="nav-item">
                     <a href="{{ route('complaints.index') }}" class="nav-link menu-link {{ request()->routeIs('complaints.index') ? 'active' : '' }}">
                         <i class="bx bx-message-error"></i> <span>{{ __('sidebar.complaints') }}</span>
                         <span class="badge bg-info-subtle text-info ms-auto" title="{{ __('complaints.status_reviewing') }}">{{ $reviewingComplaints }}</span>
                     </a>
                 </li>
+                @endif
 
+                @if ($can('participations'))
                 <li class="nav-item">
                     <a href="{{ route('participations.index') }}" class="nav-link menu-link {{ request()->routeIs('participations.index') ? 'active' : '' }}">
                         <i class="bx bx-group"></i> <span>{{ __('sidebar.participations') }}</span>
                         <span class="badge bg-info-subtle text-info ms-auto" title="{{ __('participations.status_reviewing') }}">{{ $reviewingParticipations }}</span>
                     </a>
                 </li>
+                @endif
 
+                @if ($can('suggestions'))
                 <li class="nav-item">
                     <a href="{{ route('suggestions.index') }}" class="nav-link menu-link {{ request()->routeIs('suggestions.index') ? 'active' : '' }}">
                         <i class="bx bx-bulb"></i> <span>{{ __('sidebar.suggestions') }}</span>
                         <span class="badge bg-info-subtle text-info ms-auto" title="{{ __('suggestions.status_reviewing') }}">{{ $reviewingSuggestions }}</span>
                     </a>
                 </li>
+                @endif
 
+                @if ($can('social-links', 'view') || $can('social-links', 'create'))
                 <li class="nav-item">
                     <a href="#sidebarSocialLinks" class="nav-link menu-link {{ $isActive('social-links') ? '' : 'collapsed' }}"
                        data-bs-toggle="collapse" role="button"
@@ -304,16 +390,22 @@
                     </a>
                     <div class="collapse menu-dropdown {{ $isActive('social-links') ? 'show' : '' }}" id="sidebarSocialLinks">
                         <ul class="nav nav-sm flex-column">
+                            @if ($can('social-links', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('social-links.create') }}" class="nav-link {{ request()->routeIs('social-links.create') ? 'active' : '' }}">{{ __('sidebar.social_links_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('social-links', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('social-links.index') }}" class="nav-link {{ request()->routeIs('social-links.index') ? 'active' : '' }}">{{ __('sidebar.social_links_list') }}</a>
                             </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
+                @endif
 
+                @if ($can('license-online-services', 'view') || $can('license-online-services', 'create'))
                 <li class="nav-item">
                     <a href="#sidebarLicenseOnlineServices" class="nav-link menu-link {{ $isActive('license-online-services') ? '' : 'collapsed' }}"
                        data-bs-toggle="collapse" role="button"
@@ -323,19 +415,28 @@
                     </a>
                     <div class="collapse menu-dropdown {{ $isActive('license-online-services') ? 'show' : '' }}" id="sidebarLicenseOnlineServices">
                         <ul class="nav nav-sm flex-column">
+                            @if ($can('license-online-services', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('license-online-services.create') }}" class="nav-link {{ request()->routeIs('license-online-services.create') ? 'active' : '' }}">{{ __('sidebar.license_online_services_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('license-online-services', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('license-online-services.index') }}" class="nav-link {{ request()->routeIs('license-online-services.index') ? 'active' : '' }}">{{ __('sidebar.license_online_services_list') }}</a>
                             </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
 
+                @endif
+
+                @if ($can('users', 'view') || $can('users', 'create') || $can('audit-logs') || $can('backups'))
                 <li class="menu-title"><span>{{ __('sidebar.management') }}</span></li>
+                @endif
 
                 {{-- ثبت کاربران --}}
+                @if ($can('users', 'view') || $can('users', 'create'))
                 <li class="nav-item">
                     <a href="#sidebarUsers" class="nav-link menu-link {{ $isActive('users') ? '' : 'collapsed' }}"
                        data-bs-toggle="collapse" role="button"
@@ -345,27 +446,36 @@
                     </a>
                     <div class="collapse menu-dropdown {{ $isActive('users') ? 'show' : '' }}" id="sidebarUsers">
                         <ul class="nav nav-sm flex-column">
+                            @if ($can('users', 'create'))
                             <li class="nav-item">
                                 <a href="{{ route('users.create') }}" class="nav-link {{ request()->routeIs('users.create') ? 'active' : '' }}">{{ __('sidebar.users_create') }}</a>
                             </li>
+                            @endif
+                            @if ($can('users', 'view'))
                             <li class="nav-item">
                                 <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.index') ? 'active' : '' }}">{{ __('sidebar.users_list') }}</a>
                             </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
+                @endif
 
+                @if ($can('audit-logs'))
                 <li class="nav-item">
                     <a href="{{ route('audit-logs.index') }}" class="nav-link menu-link {{ request()->routeIs('audit-logs.index') ? 'active' : '' }}">
                         <i class="bx bx-list-check"></i> <span>{{ __('audit.menu') }}</span>
                     </a>
                 </li>
+                @endif
 
+                @if ($can('backups'))
                 <li class="nav-item">
                     <a href="{{ route('backups.index') }}" class="nav-link menu-link {{ request()->routeIs('backups.*') ? 'active' : '' }}">
                         <i class="bx bx-data"></i> <span>{{ __('sidebar.backups') }}</span>
                     </a>
                 </li>
+                @endif
             </ul>
         </div>
     </div>

@@ -14,7 +14,9 @@
             <div class="card">
                 <div class="card-header d-flex justify-content-between align-items-center">
                     <h5 class="card-title mb-0">{{ __('common.search') }}</h5>
+                    @allows('organization-charts', 'create')
                     <a href="{{ route('organization-charts.create') }}" class="btn btn-primary">{{ __('organization_charts.create') }}</a>
+                    @endallows
                 </div>
                 <div class="card-body">
                     @if (session('success'))
@@ -66,12 +68,16 @@
                                         <td>{{ $chart->sort_order }}</td>
                                         <td>
                                             <div class="d-flex flex-wrap gap-2">
+                                                @allows('organization-charts', 'update')
                                                 <a href="{{ route('organization-charts.edit', $chart) }}" class="btn btn-sm btn-primary">{{ __('common.edit') }}</a>
+                                                @endallows
+                                                @allows('organization-charts', 'delete')
                                                 <form action="{{ route('organization-charts.destroy', $chart) }}" method="POST" onsubmit="return confirm(@json(__('organization_charts.delete_confirm')))">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-sm btn-danger">{{ __('common.delete') }}</button>
                                                 </form>
+                                                @endallows
                                             </div>
                                         </td>
                                     </tr>

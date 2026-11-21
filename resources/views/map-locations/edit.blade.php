@@ -220,7 +220,9 @@
                                                             @if ($media->location)
                                                                 <a href="{{ route('map-locations.media.download', [$location, $media]) }}" class="btn btn-sm btn-primary">{{ __('common.download') }}</a>
                                                             @endif
+                                                            @allows('map-locations', 'delete')
                                                             <button type="submit" form="delete-map-media-{{ $media->id }}" class="btn btn-sm btn-danger" onclick="return confirm(@json(__('common.delete_media_confirm')))">{{ __('common.delete') }}</button>
+                                                            @endallows
                                                         </div>
                                                     </div>
                                                 </div>

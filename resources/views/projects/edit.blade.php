@@ -257,7 +257,9 @@
                                                             @if ($media->file)
                                                                 <a href="{{ route('projects.media.download', [$project, $media]) }}" class="btn btn-sm btn-primary">{{ __('common.download') }}</a>
                                                             @endif
+                                                            @allows('projects', 'delete')
                                                             <button type="submit" form="delete-project-media-{{ $media->id }}" class="btn btn-sm btn-danger" onclick="return confirm(@json(__('common.delete_media_confirm')))">{{ __('common.delete') }}</button>
+                                                            @endallows
                                                         </div>
                                                     </div>
                                                 </div>

@@ -63,9 +63,11 @@
             <div class="card">
                 <div class="card-header d-flex align-items-center justify-content-between">
                     <h5 class="card-title mb-0">{{ __('users.title') }}</h5>
+                    @allows('users', 'create')
                     <a href="{{ route('users.create') }}" class="btn btn-primary btn-sm">
                         <i class="bx bx-plus"></i> {{ __('users.create') }}
                     </a>
+                    @endallows
                 </div>
                 <div class="card-body">
                     @if (session('success'))
@@ -92,6 +94,7 @@
                                     <th>{{ __('common.email') }}</th>
                                     <th>{{ __('common.phone') }}</th>
                                     <th>{{ __('common.status') }}</th>
+                                    <th>{{ __('access.type') }}</th>
                                     <th>{{ __('common.created_at') }}</th>
                                     <th>{{ __('common.actions') }}</th>
                                 </tr>
@@ -111,22 +114,33 @@
                                                 <span class="badge bg-danger-subtle text-danger">{{ __('common.inactive') }}</span>
                                             @endif
                                         </td>
+                                        <td>
+                                            @if ($user->isSuperAdmin())
+                                                <span class="badge bg-primary-subtle text-primary">{{ __('access.super_admin') }}</span>
+                                            @else
+                                                <span class="badge bg-secondary-subtle text-secondary">{{ __('access.user') }}</span>
+                                            @endif
+                                        </td>
                                         <td>{{ jalali_date($user->created_at) }}</td>
                                         <td>
                                             <div class="d-flex flex-wrap gap-2">
                                                 <button type="button" class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#userModal{{ $user->id }}">{{ __('common.show') }}</button>
+                                                @allows('users', 'update')
                                                 <a href="{{ route('users.edit', $user) }}" class="btn btn-sm btn-primary">{{ __('common.edit') }}</a>
+                                                @endallows
+                                                @allows('users', 'delete')
                                                 <form action="{{ route('users.destroy', $user) }}" method="POST" onsubmit="return confirm(@json(__('users.delete_confirm')))">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-sm btn-danger">{{ __('common.delete') }}</button>
                                                 </form>
+                                                @endallows
                                             </div>
                                         </td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="8" class="text-center text-muted py-4">{{ __('common.empty') }}</td>
+                                        <td colspan="9" class="text-center text-muted py-4">{{ __('common.empty') }}</td>
                                     </tr>
                                 @endforelse
                             </tbody>
