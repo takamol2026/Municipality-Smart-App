@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'title' => 'فایل‌ها',
+    'record' => 'صفایی',
+    'record_select' => 'صفایی را انتخاب کنید',
+    'title_placeholder' => 'عنوان صفایی را وارد کنید',
+    'annual_fee' => 'فیس سالانه',
+    'annual_fee_placeholder' => 'فیس سالانه را وارد کنید',
+    'payment_condition' => 'شرط پرداخت',
+    'payment_condition_placeholder' => 'شرط پرداخت را وارد کنید',
+    'fee_condition' => 'فیس / شرط پرداخت',
+    'list' => 'لیست فایل‌های صفایی',
+    'create' => 'افزودن فایل صفایی',
+    'create_short' => 'افزودن فایل',
+    'edit' => 'ویرایش فایل صفایی',
+    'download' => 'دانلود فایل',
+    'delete_confirm' => 'این فایل حذف شود؟',
+    'categories_list' => 'لیست دسته‌بندی صفایی',
+    'categories_create' => 'افزودن دسته‌بندی صفایی',
+    'categories_edit' => 'ویرایش دسته‌بندی صفایی',
+    'category_delete_blocked' => 'این دسته‌بندی به دلیل داشتن فایل قابل حذف نیست.',
+    'saved' => 'فایل با موفقیت ذخیره شد.',
+    'updated' => 'فایل با موفقیت ویرایش شد.',
+    'deleted' => 'فایل با موفقیت حذف شد.',
+];
