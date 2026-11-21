@@ -9,6 +9,7 @@ use App\Models\District;
 use App\Models\HistoricalAttraction;
 use App\Models\LicenseOnlineService;
 use App\Models\MapLocation;
+use App\Models\PlanningAreaPhoto;
 use App\Models\Project;
 use App\Models\Rental;
 use App\Models\SafaeiPhoto;
@@ -73,6 +74,13 @@ class DashboardController extends Controller
                 'color' => 'primary',
                 'module' => 'districts',
                 'route' => route('districts.index'),
+            ],
+            [
+                'label' => __('sidebar.planning_areas'),
+                'count' => PlanningAreaPhoto::count(),
+                'color' => 'success',
+                'module' => 'planning-areas',
+                'route' => route('planning-areas.index'),
             ],
             [
                 'label' => __('sidebar.urban_services'),

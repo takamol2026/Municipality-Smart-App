@@ -6,6 +6,7 @@ return [
     'districts' => 'سیمې',
     'districts_list' => 'د سیمو لیست',
     'districts_create' => 'سیمه اضافه کړئ',
+    'planning_areas' => 'پلاني سیمې',
     'urban_services' => 'ښاري خدمتونه',
     'services_list' => 'د خدمتونو لیست',
     'services_create' => 'خدمت اضافه کړئ',

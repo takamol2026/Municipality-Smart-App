@@ -37,7 +37,8 @@ class AccessCatalog
             }
 
             $suffix = substr($routeName, strlen($prefix));
-            $action = config('access.route_actions.'.$suffix);
+            $actions = config('access.route_actions', []);
+            $action = is_array($actions) ? ($actions[$suffix] ?? null) : null;
             $allowed = $module['actions'] ?? [];
 
             if (! is_string($action) || ! in_array($action, $allowed, true)) {

@@ -50,4 +50,14 @@ class District extends Model
     {
         return $this->hasMany(DistrictFile::class);
     }
+
+    public function planningPassages(): HasMany
+    {
+        return $this->hasMany(PlanningPassage::class);
+    }
+
+    public function planningPhotos(): HasMany
+    {
+        return $this->hasMany(PlanningAreaPhoto::class);
+    }
 }

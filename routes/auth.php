@@ -17,6 +17,7 @@ use App\Http\Controllers\MapCategoryController;
 use App\Http\Controllers\OrganizationChartController;
 use App\Http\Controllers\MapLocationController;
 use App\Http\Controllers\ParticipationController;
+use App\Http\Controllers\PlanningAreaController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectCategoryController;
 use App\Http\Controllers\ProjectController;
@@ -85,6 +86,15 @@ Route::middleware('auth')->group(function () {
     Route::get('districts/{district}/edit', [DistrictController::class, 'edit'])->name('districts.edit');
     Route::put('districts/{district}', [DistrictController::class, 'update'])->name('districts.update');
     Route::delete('districts/{district}', [DistrictController::class, 'destroy'])->name('districts.destroy');
+
+    Route::get('planning-areas', [PlanningAreaController::class, 'index'])->name('planning-areas.index');
+    Route::get('planning-areas/{district}', [PlanningAreaController::class, 'show'])->name('planning-areas.show');
+    Route::post('planning-areas/{district}/passages', [PlanningAreaController::class, 'storePassage'])->name('planning-areas.passages.store');
+    Route::put('planning-areas/{district}/passages/{passage}', [PlanningAreaController::class, 'updatePassage'])->name('planning-areas.passages.update');
+    Route::delete('planning-areas/{district}/passages/{passage}', [PlanningAreaController::class, 'destroyPassage'])->name('planning-areas.passages.destroy');
+    Route::post('planning-areas/{district}/photos', [PlanningAreaController::class, 'storePhoto'])->name('planning-areas.photos.store');
+    Route::get('planning-areas/{district}/photos/{photo}/image', [PlanningAreaController::class, 'image'])->name('planning-areas.photos.image');
+    Route::delete('planning-areas/{district}/photos/{photo}', [PlanningAreaController::class, 'destroyPhoto'])->name('planning-areas.photos.destroy');
 
     Route::get('urban-service-categories', [UrbanServiceCategoryController::class, 'index'])->name('urban-service-categories.index');
     Route::get('urban-service-categories/create', [UrbanServiceCategoryController::class, 'create'])->name('urban-service-categories.create');

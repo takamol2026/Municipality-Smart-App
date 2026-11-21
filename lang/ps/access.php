@@ -26,6 +26,7 @@ return [
     ],
     'pages' => [
         'districts' => 'سیمې',
+        'planning-areas' => 'پلاني سیمې',
         'urban-services' => 'خدمات',
         'urban-service-categories' => 'د خدماتو کټګورۍ',
         'historical-attractions' => 'تاریخي ځایونه',

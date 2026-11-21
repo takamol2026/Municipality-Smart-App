@@ -6,6 +6,7 @@ return [
     'districts' => 'Districts',
     'districts_list' => 'District list',
     'districts_create' => 'Add district',
+    'planning_areas' => 'Planning areas',
     'urban_services' => 'Urban services',
     'services_list' => 'Service list',
     'services_create' => 'Add service',

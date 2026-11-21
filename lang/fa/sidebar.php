@@ -6,6 +6,7 @@ return [
     'districts' => 'نواحی',
     'districts_list' => 'لیست نواحی',
     'districts_create' => 'افزودن ناحیه',
+    'planning_areas' => 'ساحات پلانی',
     'urban_services' => 'خدمات',
     'services_list' => 'لیست خدمات',
     'services_create' => 'افزودن خدمت',

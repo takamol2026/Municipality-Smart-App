@@ -26,6 +26,7 @@ return [
     ],
     'pages' => [
         'districts' => 'Districts',
+        'planning-areas' => 'Planning areas',
         'urban-services' => 'Urban services',
         'urban-service-categories' => 'Service categories',
         'historical-attractions' => 'Historical attractions',

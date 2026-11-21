@@ -80,6 +80,14 @@
                 </li>
                 @endif
 
+                @if ($can('planning-areas', 'view'))
+                <li class="nav-item">
+                    <a href="{{ route('planning-areas.index') }}" class="nav-link menu-link {{ $isActive('planning-areas') ? 'active' : '' }}">
+                        <i class="bx bx-map"></i> <span>{{ __('sidebar.planning_areas') }}</span>
+                    </a>
+                </li>
+                @endif
+
                 {{-- خدمات شهری --}}
                 @php $urbanOpen = $groupActive(['urban-services', 'urban-service-categories']); @endphp
                 @if ($can('urban-services', 'view') || $can('urban-services', 'create') || $can('urban-service-categories', 'view') || $can('urban-service-categories', 'create'))

@@ -26,6 +26,7 @@ return [
     ],
     'pages' => [
         'districts' => 'نواحی',
+        'planning-areas' => 'ساحات پلانی',
         'urban-services' => 'خدمات',
         'urban-service-categories' => 'دسته‌بندی خدمات',
         'historical-attractions' => 'جاذبه‌های تاریخی',
