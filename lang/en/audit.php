@@ -42,6 +42,10 @@ return [
     'subjects' => [
         'auth' => 'Sign-in',
         'User' => 'User',
+        'TariffSetting' => 'Tariff setting',
+        'SafaeiZone' => 'Safaei zone',
+        'JawazGroup' => 'Licence group',
+        'JawazTrade' => 'Licence trade',
         'Role' => 'Role',
         'RoleUser' => 'User role',
         'District' => 'District',

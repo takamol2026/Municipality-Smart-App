@@ -42,6 +42,10 @@ return [
     'subjects' => [
         'auth' => 'ورود و خروج',
         'User' => 'کاربر',
+        'TariffSetting' => 'تنظیم نرخ',
+        'SafaeiZone' => 'ساحه صفایی',
+        'JawazGroup' => 'گروپ جواز صنفی',
+        'JawazTrade' => 'صنف جواز صنفی',
         'Role' => 'نقش',
         'RoleUser' => 'نقش کاربر',
         'District' => 'منطقه',

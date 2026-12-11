@@ -42,6 +42,10 @@ return [
     'subjects' => [
         'auth' => 'ننوتل او وتل',
         'User' => 'کاروونکی',
+        'TariffSetting' => 'د نرخ امستنه',
+        'SafaeiZone' => 'د صفايي سیمه',
+        'JawazGroup' => 'د صنفي جواز ګروپ',
+        'JawazTrade' => 'د صنفي جواز صنف',
         'Role' => 'رول',
         'RoleUser' => 'د کاروونکي رول',
         'District' => 'سیمه',

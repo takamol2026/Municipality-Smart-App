@@ -27,6 +27,10 @@ return [
     'pages' => [
         'districts' => 'سیمې',
         'planning-areas' => 'پلاني سیمې',
+        'tariff-settings' => 'نرخنامه — امستنې',
+        'safaei-zones' => 'نرخنامه — د صفايي سیمې',
+        'jawaz-groups' => 'نرخنامه — د جواز ګروپونه',
+        'jawaz-trades' => 'نرخنامه — د جواز صنفونه',
         'urban-services' => 'خدمات',
         'urban-service-categories' => 'د خدماتو کټګورۍ',
         'historical-attractions' => 'تاریخي ځایونه',

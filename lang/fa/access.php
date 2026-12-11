@@ -27,6 +27,10 @@ return [
     'pages' => [
         'districts' => 'نواحی',
         'planning-areas' => 'ساحات پلانی',
+        'tariff-settings' => 'نرخ‌نامه — تنظیمات',
+        'safaei-zones' => 'نرخ‌نامه — ساحات صفایی',
+        'jawaz-groups' => 'نرخ‌نامه — گروپ‌های جواز',
+        'jawaz-trades' => 'نرخ‌نامه — صنف‌های جواز',
         'urban-services' => 'خدمات',
         'urban-service-categories' => 'دسته‌بندی خدمات',
         'historical-attractions' => 'جاذبه‌های تاریخی',

@@ -3,4 +3,4 @@
 use App\Http\Controllers\Api\ParticipationController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('participations', [ParticipationController::class, 'store'])->name('api.participations.store');
+Route::post('participations', [ParticipationController::class, 'store'])->middleware('throttle:submissions')->name('api.participations.store');

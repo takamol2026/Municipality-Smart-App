@@ -88,6 +88,43 @@
                 </li>
                 @endif
 
+                {{-- نرخ‌نامه‌ها: نرخ‌های محاسبه صفایی و جواز صنفی در اپ --}}
+                @php $tariffsOpen = $groupActive(['tariff-settings', 'safaei-zones', 'jawaz-groups', 'jawaz-trades']); @endphp
+                @if ($can('tariff-settings') || $can('safaei-zones') || $can('jawaz-groups') || $can('jawaz-trades'))
+                <li class="nav-item">
+                    <a href="#sidebarTariffs" class="nav-link menu-link {{ $tariffsOpen ? '' : 'collapsed' }}"
+                       data-bs-toggle="collapse" role="button"
+                       aria-expanded="{{ $tariffsOpen ? 'true' : 'false' }}"
+                       aria-controls="sidebarTariffs">
+                        <i class="bx bx-calculator"></i> <span>{{ __('sidebar.tariffs') }}</span>
+                    </a>
+                    <div class="collapse menu-dropdown {{ $tariffsOpen ? 'show' : '' }}" id="sidebarTariffs">
+                        <ul class="nav nav-sm flex-column">
+                            @if ($can('tariff-settings'))
+                            <li class="nav-item">
+                                <a href="{{ route('tariff-settings.index') }}" class="nav-link {{ request()->routeIs('tariff-settings.*') ? 'active' : '' }}">{{ __('sidebar.tariff_settings') }}</a>
+                            </li>
+                            @endif
+                            @if ($can('safaei-zones'))
+                            <li class="nav-item">
+                                <a href="{{ route('safaei-zones.index') }}" class="nav-link {{ request()->routeIs('safaei-zones.*') ? 'active' : '' }}">{{ __('sidebar.safaei_zones') }}</a>
+                            </li>
+                            @endif
+                            @if ($can('jawaz-trades'))
+                            <li class="nav-item">
+                                <a href="{{ route('jawaz-trades.index') }}" class="nav-link {{ request()->routeIs('jawaz-trades.*') ? 'active' : '' }}">{{ __('sidebar.jawaz_trades') }}</a>
+                            </li>
+                            @endif
+                            @if ($can('jawaz-groups'))
+                            <li class="nav-item">
+                                <a href="{{ route('jawaz-groups.index') }}" class="nav-link {{ request()->routeIs('jawaz-groups.*') ? 'active' : '' }}">{{ __('sidebar.jawaz_groups') }}</a>
+                            </li>
+                            @endif
+                        </ul>
+                    </div>
+                </li>
+                @endif
+
                 {{-- خدمات شهری --}}
                 @php $urbanOpen = $groupActive(['urban-services', 'urban-service-categories']); @endphp
                 @if ($can('urban-services', 'view') || $can('urban-services', 'create') || $can('urban-service-categories', 'view') || $can('urban-service-categories', 'create'))

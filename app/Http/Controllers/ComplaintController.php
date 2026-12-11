@@ -6,6 +6,7 @@ use App\Enums\ComplaintStatus;
 use App\Http\Requests\ComplaintUpdateValidation;
 use App\Models\Complaint;
 use Illuminate\Http\RedirectResponse;
+use App\Support\SubmissionSearch;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -18,13 +19,7 @@ class ComplaintController extends Controller
         $complaints = Complaint::query()
             ->with('district')
             ->when($request->filled('name'), function ($query) use ($request) {
-                $term = '%'.$request->string('name').'%';
-                $query->where(function ($query) use ($term) {
-                    $query->where('title', 'like', $term)
-                        ->orWhere('description', 'like', $term)
-                        ->orWhere('full_name', 'like', $term)
-                        ->orWhere('phone', 'like', $term);
-                });
+                SubmissionSearch::apply($query, $request->string('name')->toString());
             })
             ->when($request->filled('status'), function ($query) use ($request) {
                 $query->where('status', $request->string('status'));

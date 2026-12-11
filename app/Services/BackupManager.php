@@ -438,16 +438,24 @@ class BackupManager
         $pdo = DB::getPdo();
         $offset = 0;
         $ordered = Schema::hasColumn($table, 'id');
+        $lastId = null;
 
         do {
             $query = DB::table($table);
 
             if ($ordered) {
+                // "id > last" instead of OFFSET: stays fast with millions of
+                // rows (OFFSET re-reads every earlier row on each page).
                 $query->orderBy('id');
+                if ($lastId !== null) {
+                    $query->where('id', '>', $lastId);
+                }
+                $rows = $query->limit(500)->get();
+                $lastId = $rows->last()?->id ?? $lastId;
+            } else {
+                $rows = $query->offset($offset)->limit(500)->get();
+                $offset += 500;
             }
-
-            $rows = $query->offset($offset)->limit(200)->get();
-            $offset += 200;
 
             foreach ($rows as $row) {
                 $values = [];
@@ -458,7 +466,7 @@ class BackupManager
 
                 fwrite($handle, 'INSERT INTO `'.$this->identifier($table).'` VALUES ('.implode(', ', $values).");\n");
             }
-        } while ($rows->count() === 200);
+        } while ($rows->count() === 500);
     }
 
     private function import(string $sql): void

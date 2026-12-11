@@ -21,10 +21,16 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\SetLocale::class,
             \App\Http\Middleware\EnsurePageAccess::class,
+            \App\Http\Middleware\SecurityHeaders::class,
         ]);
         $middleware->api(append: [
             \App\Http\Middleware\SetApiLocale::class,
+            \App\Http\Middleware\SecurityHeaders::class,
+            \App\Http\Middleware\PublicApiCache::class,
         ]);
+        // Every API route: rate limiter "api" in AppServiceProvider (per
+        // phone, with a per-IP ceiling). Forms have a stricter limit.
+        $middleware->throttleApi();
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->render(function (PostTooLargeException $exception, Request $request) {

@@ -41,6 +41,10 @@ return [
     'modules' => [
         'districts' => ['label' => 'access.pages.districts', 'actions' => ['view', 'create', 'update', 'delete']],
         'planning-areas' => ['label' => 'access.pages.planning-areas', 'actions' => ['view', 'create', 'update', 'delete']],
+        'tariff-settings' => ['label' => 'access.pages.tariff-settings', 'actions' => ['view', 'update']],
+        'safaei-zones' => ['label' => 'access.pages.safaei-zones', 'actions' => ['view', 'create', 'update', 'delete']],
+        'jawaz-groups' => ['label' => 'access.pages.jawaz-groups', 'actions' => ['view', 'create', 'update', 'delete']],
+        'jawaz-trades' => ['label' => 'access.pages.jawaz-trades', 'actions' => ['view', 'create', 'update', 'delete']],
         'urban-services' => ['label' => 'access.pages.urban-services', 'actions' => ['view', 'create', 'update', 'delete']],
         'urban-service-categories' => ['label' => 'access.pages.urban-service-categories', 'actions' => ['view', 'create', 'update', 'delete']],
         'historical-attractions' => ['label' => 'access.pages.historical-attractions', 'actions' => ['view', 'create', 'update', 'delete']],

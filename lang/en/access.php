@@ -27,6 +27,10 @@ return [
     'pages' => [
         'districts' => 'Districts',
         'planning-areas' => 'Planning areas',
+        'tariff-settings' => 'Tariffs — settings',
+        'safaei-zones' => 'Tariffs — safaei zones',
+        'jawaz-groups' => 'Tariffs — licence groups',
+        'jawaz-trades' => 'Tariffs — licence trades',
         'urban-services' => 'Urban services',
         'urban-service-categories' => 'Service categories',
         'historical-attractions' => 'Historical attractions',

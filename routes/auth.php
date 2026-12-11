@@ -12,6 +12,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DistrictController;
 use App\Http\Controllers\HistoricalAttractionCategoryController;
 use App\Http\Controllers\HistoricalAttractionController;
+use App\Http\Controllers\JawazGroupController;
+use App\Http\Controllers\JawazTradeController;
 use App\Http\Controllers\LicenseOnlineServiceController;
 use App\Http\Controllers\MapCategoryController;
 use App\Http\Controllers\OrganizationChartController;
@@ -21,6 +23,7 @@ use App\Http\Controllers\PlanningAreaController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectCategoryController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\SafaeiZoneController;
 use App\Http\Controllers\RentalCategoryController;
 use App\Http\Controllers\RentalController;
 use App\Http\Controllers\SafaeiCategoryController;
@@ -28,6 +31,7 @@ use App\Http\Controllers\SafaeiController;
 use App\Http\Controllers\ScholarController;
 use App\Http\Controllers\SocialLinkController;
 use App\Http\Controllers\SuggestionController;
+use App\Http\Controllers\TariffSettingController;
 use App\Http\Controllers\ThemePreferenceController;
 use App\Http\Controllers\UrbanServiceCategoryController;
 use App\Http\Controllers\UrbanServiceController;
@@ -95,6 +99,31 @@ Route::middleware('auth')->group(function () {
     Route::post('planning-areas/{district}/photos', [PlanningAreaController::class, 'storePhoto'])->name('planning-areas.photos.store');
     Route::get('planning-areas/{district}/photos/{photo}/image', [PlanningAreaController::class, 'image'])->name('planning-areas.photos.image');
     Route::delete('planning-areas/{district}/photos/{photo}', [PlanningAreaController::class, 'destroyPhoto'])->name('planning-areas.photos.destroy');
+
+    // Tariffs of the mobile app's calculators (safaei, trade licence) — نرخ‌نامه‌ها
+    Route::get('tariff-settings', [TariffSettingController::class, 'index'])->name('tariff-settings.index');
+    Route::put('tariff-settings', [TariffSettingController::class, 'update'])->name('tariff-settings.update');
+
+    Route::get('safaei-zones', [SafaeiZoneController::class, 'index'])->name('safaei-zones.index');
+    Route::get('safaei-zones/create', [SafaeiZoneController::class, 'create'])->name('safaei-zones.create');
+    Route::post('safaei-zones', [SafaeiZoneController::class, 'store'])->name('safaei-zones.store');
+    Route::get('safaei-zones/{safaeiZone}/edit', [SafaeiZoneController::class, 'edit'])->name('safaei-zones.edit');
+    Route::put('safaei-zones/{safaeiZone}', [SafaeiZoneController::class, 'update'])->name('safaei-zones.update');
+    Route::delete('safaei-zones/{safaeiZone}', [SafaeiZoneController::class, 'destroy'])->name('safaei-zones.destroy');
+
+    Route::get('jawaz-groups', [JawazGroupController::class, 'index'])->name('jawaz-groups.index');
+    Route::get('jawaz-groups/create', [JawazGroupController::class, 'create'])->name('jawaz-groups.create');
+    Route::post('jawaz-groups', [JawazGroupController::class, 'store'])->name('jawaz-groups.store');
+    Route::get('jawaz-groups/{jawazGroup}/edit', [JawazGroupController::class, 'edit'])->name('jawaz-groups.edit');
+    Route::put('jawaz-groups/{jawazGroup}', [JawazGroupController::class, 'update'])->name('jawaz-groups.update');
+    Route::delete('jawaz-groups/{jawazGroup}', [JawazGroupController::class, 'destroy'])->name('jawaz-groups.destroy');
+
+    Route::get('jawaz-trades', [JawazTradeController::class, 'index'])->name('jawaz-trades.index');
+    Route::get('jawaz-trades/create', [JawazTradeController::class, 'create'])->name('jawaz-trades.create');
+    Route::post('jawaz-trades', [JawazTradeController::class, 'store'])->name('jawaz-trades.store');
+    Route::get('jawaz-trades/{jawazTrade}/edit', [JawazTradeController::class, 'edit'])->name('jawaz-trades.edit');
+    Route::put('jawaz-trades/{jawazTrade}', [JawazTradeController::class, 'update'])->name('jawaz-trades.update');
+    Route::delete('jawaz-trades/{jawazTrade}', [JawazTradeController::class, 'destroy'])->name('jawaz-trades.destroy');
 
     Route::get('urban-service-categories', [UrbanServiceCategoryController::class, 'index'])->name('urban-service-categories.index');
     Route::get('urban-service-categories/create', [UrbanServiceCategoryController::class, 'create'])->name('urban-service-categories.create');

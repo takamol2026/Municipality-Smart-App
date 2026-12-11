@@ -14,7 +14,8 @@ class DistrictController extends ApiController
         $this->applySearch($query, $request, 'name');
 
         $districts = $query
-            ->orderBy('sort_order')
+            // ?sort=latest: newest first (mobile home slider), otherwise the admin's order
+            ->when($request->input('sort') !== 'latest', fn ($q) => $q->orderBy('sort_order'))
             ->latest('id')
             ->paginate($this->perPage($request))
             ->withQueryString();
