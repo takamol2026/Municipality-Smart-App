@@ -43,10 +43,6 @@ class BackupController extends Controller
 
     public function upload(Request $request): RedirectResponse
     {
-        if ($this->backups->pending() !== null) {
-            return redirect()->route('backups.index')->with('error', __('backups.pending_exists'));
-        }
-
         $maxKb = max(1, (int) floor($this->backups->uploadLimitBytes() / 1024));
         $request->validate([
             'file' => ['required', 'file', 'max:'.$maxKb],
@@ -87,11 +83,8 @@ class BackupController extends Controller
 
     public function restorePrepare(BackupRestorePrepareRequest $request, string $backup): RedirectResponse
     {
-        if ($this->backups->pending() !== null) {
-            return redirect()->route('backups.index')->with('error', __('backups.pending_exists'));
-        }
-
         $this->backups->find($backup);
+        $this->backups->clearPending();
 
         $request->session()->put('backup_restore', [
             'name' => $backup,
@@ -125,20 +118,23 @@ class BackupController extends Controller
                 ->with('error', __('backups.expired'));
         }
 
-        $user = $request->user();
         $request->session()->forget('backup_restore');
-        $this->backups->savePending([
-            'backup' => $backup,
-            'reason' => $pending['reason'],
-            'requested_by' => (int) $user->id,
-            'requested_name' => trim($user->name.' '.$user->last_name) ?: (string) $user->username,
-            'requested_at' => now()->format('Y-m-d H:i:s'),
-            'expires_at' => now()->addHours(4)->getTimestamp(),
-        ]);
+        set_time_limit(0);
+
+        try {
+            $safety = $this->backups->restore($backup, $pending['reason']);
+        } catch (RuntimeException $exception) {
+            report($exception);
+            $this->backups->clearPending();
+
+            return redirect()->route('backups.index')->with('error', $exception->getMessage());
+        }
+
+        $this->backups->clearPending();
 
         return redirect()
             ->route('backups.index')
-            ->with('success', __('backups.submitted'));
+            ->with('success', __('backups.restored', ['name' => $safety]));
     }
 
     public function approveForm(): View|RedirectResponse

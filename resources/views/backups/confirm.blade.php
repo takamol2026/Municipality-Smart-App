@@ -12,6 +12,10 @@
 @section('content')
     <div class="row">
         <div class="col-lg-10 mx-auto">
+            @if (session('error'))
+                <div class="alert alert-danger">{{ session('error') }}</div>
+            @endif
+
             <div class="alert alert-danger">
                 <h5 class="alert-heading">{{ __('backups.confirm_title') }}</h5>
                 <p class="mb-2">{{ __('backups.confirm_warning') }}</p>
@@ -49,8 +53,7 @@
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
-                        <p class="text-muted">{{ __('backups.pending_body') }}</p>
-                        <button type="submit" class="btn btn-danger">{{ __('backups.final') }}</button>
+                        <button type="submit" class="btn btn-danger">{{ __('backups.restore') }}</button>
                         <a href="{{ route('backups.restore', $backup['name']) }}" class="btn btn-light">{{ __('common.cancel') }}</a>
                     </form>
                 </div>

@@ -479,7 +479,7 @@ class BackupManager
                 $handle = fopen($sql, 'rb');
 
                 if ($handle !== false) {
-                    $process = new Process([$binary, '--defaults-extra-file='.$config, '--default-character-set=utf8mb4', $this->databaseName()]);
+                    $process = new Process([$binary, '--defaults-extra-file='.$config, '--default-character-set=utf8mb4', '--binary-mode', $this->databaseName()]);
                     $process->setTimeout(600);
                     $process->setInput($handle);
                     $process->run();
@@ -496,6 +496,7 @@ class BackupManager
             }
         }
 
+        DB::unprepared('SET NAMES utf8mb4');
         DB::statement('SET FOREIGN_KEY_CHECKS=0');
 
         foreach ($this->statements($sql) as $statement) {
@@ -789,7 +790,11 @@ class BackupManager
 
     private function withoutComments(string $statement): string
     {
-        $lines = preg_split('/\R/', $statement) ?: [];
+        if (preg_match('/^(INSERT|UPDATE|DELETE|REPLACE|CREATE|DROP|ALTER|SET)\b/i', $statement) === 1) {
+            return $statement;
+        }
+
+        $lines = preg_split("/\r\n|\n|\r/", $statement) ?: [];
         $kept = [];
 
         foreach ($lines as $line) {
