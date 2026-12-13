@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Api;
 
-use App\Models\Scholar;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -40,8 +39,8 @@ class ScholarController extends ApiController
             'slug' => $scholar->slug,
             'short_bio' => $scholar->short_bio,
             'biography' => $scholar->biography,
-            'birth_date' => Scholar::toJalaliDate($scholar->birth_date),
-            'death_date' => Scholar::toJalaliDate($scholar->death_date),
+            'birth_date' => $scholar->birth_date,
+            'death_date' => $scholar->death_date,
             'education' => $scholar->education,
             'works' => $scholar->works,
             'image_url' => $this->viewUrl($scholar->image_url),

@@ -22,7 +22,7 @@ class BackupController extends Controller
             'current' => $this->backups->stats(),
             'backups' => $this->backups->list(),
             'pending' => $this->backups->pending(),
-            'uploadMax' => $this->backups->uploadLimitBytes(),
+            'uploadMax' => $this->backups->uploadCeilingBytes(),
         ]);
     }
 

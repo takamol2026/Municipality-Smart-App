@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Scholar;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ScholarStoreValidation extends FormRequest
@@ -15,8 +14,8 @@ class ScholarStoreValidation extends FormRequest
     protected function prepareForValidation(): void
     {
         $this->merge([
-            'birth_date' => Scholar::toGregorianDate($this->input('birth_date')),
-            'death_date' => Scholar::toGregorianDate($this->input('death_date')),
+            'birth_date' => $this->blankToNull('birth_date'),
+            'death_date' => $this->blankToNull('death_date'),
         ]);
     }
 
@@ -31,13 +30,26 @@ class ScholarStoreValidation extends FormRequest
             'slug' => ['nullable', 'string', 'max:255', 'unique:scholars,slug'],
             'short_bio' => ['nullable', 'string'],
             'biography' => ['nullable', 'string'],
-            'birth_date' => ['nullable', 'date'],
-            'death_date' => ['nullable', 'date', 'after_or_equal:birth_date'],
+            'birth_date' => ['nullable', 'string', 'max:255'],
+            'death_date' => ['nullable', 'string', 'max:255'],
             'education' => ['nullable', 'string'],
             'works' => ['nullable', 'string'],
             'image' => ['nullable', 'image'],
             'status' => ['required', 'in:active,inactive'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ];
+    }
+
+    private function blankToNull(string $key): ?string
+    {
+        $value = $this->input($key);
+
+        if (! is_string($value)) {
+            return null;
+        }
+
+        $value = trim($value);
+
+        return $value === '' ? null : $value;
     }
 }

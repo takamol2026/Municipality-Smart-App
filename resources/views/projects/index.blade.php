@@ -187,6 +187,18 @@
                                             <dt class="col-sm-3">{{ __('projects.location') }}</dt>
                                             <dd class="col-sm-9">{{ $project->location ?: '—' }}</dd>
 
+                                            <dt class="col-sm-3">{{ __('projects.bidding_method') }}</dt>
+                                            <dd class="col-sm-9">{{ $project->bidding_method ?: '—' }}</dd>
+
+                                            <dt class="col-sm-3">{{ __('projects.contractor_name') }}</dt>
+                                            <dd class="col-sm-9">{{ $project->contractor_name ?: '—' }}</dd>
+
+                                            <dt class="col-sm-3">{{ __('projects.contract_price') }}</dt>
+                                            <dd class="col-sm-9">{{ $project->contract_price !== null ? number_format($project->contract_price) : '—' }}</dd>
+
+                                            <dt class="col-sm-3">{{ __('projects.contract_duration') }}</dt>
+                                            <dd class="col-sm-9">{{ $project->contract_duration ?: '—' }}</dd>
+
                                             <dt class="col-sm-3">{{ __('projects.start_date') }}</dt>
                                             <dd class="col-sm-9">{{ jalali_date($project->start_date) ?: '—' }}</dd>
 

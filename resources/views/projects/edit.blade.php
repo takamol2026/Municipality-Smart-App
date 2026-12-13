@@ -79,6 +79,54 @@
 
                                 <div class="row mb-3">
                                     <div class="col-lg-2">
+                                        <label for="bidding_method" class="form-label">{{ __('projects.bidding_method') }}</label>
+                                    </div>
+                                    <div class="col-lg-10">
+                                        <input type="text" name="bidding_method" id="bidding_method" class="form-control @error('bidding_method') is-invalid @enderror" value="{{ old('bidding_method', $project->bidding_method) }}" placeholder="{{ __('projects.bidding_method_placeholder') }}">
+                                        @error('bidding_method')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-lg-2">
+                                        <label for="contractor_name" class="form-label">{{ __('projects.contractor_name') }}</label>
+                                    </div>
+                                    <div class="col-lg-10">
+                                        <input type="text" name="contractor_name" id="contractor_name" class="form-control @error('contractor_name') is-invalid @enderror" value="{{ old('contractor_name', $project->contractor_name) }}" placeholder="{{ __('projects.contractor_name_placeholder') }}">
+                                        @error('contractor_name')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-lg-2">
+                                        <label for="contract_price" class="form-label">{{ __('projects.contract_price') }}</label>
+                                    </div>
+                                    <div class="col-lg-10">
+                                        <input type="number" name="contract_price" id="contract_price" class="form-control @error('contract_price') is-invalid @enderror" value="{{ old('contract_price', $project->contract_price) }}" min="0" step="1" placeholder="{{ __('projects.contract_price_placeholder') }}">
+                                        @error('contract_price')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-lg-2">
+                                        <label for="contract_duration" class="form-label">{{ __('projects.contract_duration') }}</label>
+                                    </div>
+                                    <div class="col-lg-10">
+                                        <input type="text" name="contract_duration" id="contract_duration" class="form-control @error('contract_duration') is-invalid @enderror" value="{{ old('contract_duration', $project->contract_duration) }}" placeholder="{{ __('projects.contract_duration_placeholder') }}">
+                                        @error('contract_duration')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-lg-2">
                                         <label class="form-label">{{ __('projects.dates') }}</label>
                                     </div>
                                     <div class="col-lg-10">

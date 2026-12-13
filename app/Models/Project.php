@@ -20,6 +20,10 @@ class Project extends Model
         'description',
         'status',
         'location',
+        'bidding_method',
+        'contractor_name',
+        'contract_price',
+        'contract_duration',
         'benefits',
         'start_date',
         'end_date',
@@ -36,6 +40,7 @@ class Project extends Model
             'end_date' => 'date',
             'status' => RecordStatus::class,
             'status_publish' => PublishStatus::class,
+            'contract_price' => 'integer',
             'sort_order' => 'integer',
         ];
     }

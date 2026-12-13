@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Enums\Language;
 use App\Enums\RecordStatus;
 use App\Models\Scholar;
-use Carbon\Carbon;
 use Database\Seeders\Concerns\UpsertsSeed;
 use Illuminate\Database\Seeder;
 
@@ -26,8 +25,8 @@ class ScholarSeeder extends Seeder
                 'lang' => Language::Dari,
                 'short_bio' => $scholar['short_bio'],
                 'biography' => $scholar['biography'],
-                'birth_date' => isset($scholar['birth_date']) ? Carbon::parse($scholar['birth_date']) : null,
-                'death_date' => isset($scholar['death_date']) ? Carbon::parse($scholar['death_date']) : null,
+                'birth_date' => $scholar['birth_date'] ?? null,
+                'death_date' => $scholar['death_date'] ?? null,
                 'education' => $scholar['education'],
                 'works' => $scholar['works'],
                 'status' => RecordStatus::Active,

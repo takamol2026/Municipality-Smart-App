@@ -253,12 +253,17 @@ class BackupManager
         return $name;
     }
 
-    public function uploadLimitBytes(): int
+    public function uploadCeilingBytes(): int
     {
         $upload = $this->iniBytes((string) ini_get('upload_max_filesize'));
         $post = $this->iniBytes((string) ini_get('post_max_size'));
 
-        return max(0, min($upload, $post) - 1024);
+        return max(0, min($upload, $post));
+    }
+
+    public function uploadLimitBytes(): int
+    {
+        return max(0, $this->uploadCeilingBytes() - 1024);
     }
 
     public function delete(string $name): void
@@ -337,7 +342,14 @@ class BackupManager
             return number_format($bytes / 1024, 1).' KB';
         }
 
-        return number_format($bytes / 1048576, 1).' MB';
+        if ($bytes < 1073741824) {
+            return number_format($bytes / 1048576, 1).' MB';
+        }
+
+        $gigabytes = $bytes / 1073741824;
+        $decimals = abs($gigabytes - round($gigabytes)) < 0.05 ? 0 : 1;
+
+        return number_format($gigabytes, $decimals).' GB';
     }
 
     /**
