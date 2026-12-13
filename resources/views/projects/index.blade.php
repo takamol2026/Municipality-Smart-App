@@ -166,6 +166,9 @@
                                             <dt class="col-sm-3">{{ __('common.category') }}</dt>
                                             <dd class="col-sm-9">{{ $project->category?->name ?: '—' }}</dd>
 
+                                            <dt class="col-sm-3">{{ __('projects.project_type') }}</dt>
+                                            <dd class="col-sm-9">{{ $project->project_type ?: '—' }}</dd>
+
                                             <dt class="col-sm-3">{{ __('common.slug') }}</dt>
                                             <dd class="col-sm-9">{{ $project->slug ?: '—' }}</dd>
 

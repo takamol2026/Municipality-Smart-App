@@ -55,6 +55,18 @@
 
                                 <div class="row mb-3">
                                     <div class="col-lg-2">
+                                        <label for="project_type" class="form-label">{{ __('projects.project_type') }}</label>
+                                    </div>
+                                    <div class="col-lg-10">
+                                        <input type="text" name="project_type" id="project_type" class="form-control @error('project_type') is-invalid @enderror" value="{{ old('project_type', $project->project_type) }}" placeholder="{{ __('projects.project_type_placeholder') }}">
+                                        @error('project_type')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-lg-2">
                                         <label for="slug" class="form-label">{{ __('common.slug') }}</label>
                                     </div>
                                     <div class="col-lg-10">

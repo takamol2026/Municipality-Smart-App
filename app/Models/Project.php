@@ -20,6 +20,7 @@ class Project extends Model
         'description',
         'status',
         'location',
+        'project_type',
         'bidding_method',
         'contractor_name',
         'contract_price',

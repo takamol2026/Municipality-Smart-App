@@ -33,6 +33,7 @@ class ProjectStoreValidation extends FormRequest
             'short_description' => ['nullable', 'string'],
             'description' => ['nullable', 'string'],
             'location' => ['nullable', 'string', 'max:255'],
+            'project_type' => ['nullable', 'string', 'max:255'],
             'bidding_method' => ['nullable', 'string', 'max:255'],
             'contractor_name' => ['nullable', 'string', 'max:255'],
             'contract_price' => ['nullable', 'integer', 'min:0'],

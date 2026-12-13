@@ -57,6 +57,7 @@ class ProjectController extends ApiController
             'short_description' => $project->short_description,
             'description' => $project->description,
             'location' => $project->location,
+            'project_type' => $project->project_type,
             'bidding_method' => $project->bidding_method,
             'contractor_name' => $project->contractor_name,
             'contract_price' => $project->contract_price !== null ? (int) $project->contract_price : null,
