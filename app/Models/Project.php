@@ -41,7 +41,7 @@ class Project extends Model
             'end_date' => 'date',
             'status' => RecordStatus::class,
             'status_publish' => PublishStatus::class,
-            'contract_price' => 'integer',
+            'contract_price' => 'decimal:2',
             'sort_order' => 'integer',
         ];
     }

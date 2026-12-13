@@ -235,7 +235,11 @@ class BackupManager
         $file->move($this->directory(), $name);
         $path = $this->directory().DIRECTORY_SEPARATOR.$name;
         $zip = new ZipArchive();
-        $opened = $zip->open($path);
+        $opened = $zip->open($path, ZipArchive::RDONLY);
+
+        if ($opened !== true) {
+            $opened = $zip->open($path);
+        }
         $valid = $opened === true
             && $zip->locateName('database.sql') !== false
             && $zip->locateName('manifest.json') !== false;

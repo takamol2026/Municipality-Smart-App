@@ -117,7 +117,7 @@
                                         <label for="contract_price" class="form-label">{{ __('projects.contract_price') }}</label>
                                     </div>
                                     <div class="col-lg-10">
-                                        <input type="number" name="contract_price" id="contract_price" class="form-control @error('contract_price') is-invalid @enderror" value="{{ old('contract_price') }}" min="0" step="1" placeholder="{{ __('projects.contract_price_placeholder') }}">
+                                        <input type="number" name="contract_price" id="contract_price" class="form-control @error('contract_price') is-invalid @enderror" value="{{ old('contract_price') }}" min="0" step="0.01" placeholder="{{ __('projects.contract_price_placeholder') }}">
                                         @error('contract_price')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror

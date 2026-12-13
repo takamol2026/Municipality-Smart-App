@@ -60,7 +60,7 @@ class ProjectController extends ApiController
             'project_type' => $project->project_type,
             'bidding_method' => $project->bidding_method,
             'contractor_name' => $project->contractor_name,
-            'contract_price' => $project->contract_price !== null ? (int) $project->contract_price : null,
+            'contract_price' => $project->contract_price !== null ? (float) $project->contract_price : null,
             'contract_duration' => $project->contract_duration,
             'benefits' => $project->benefits,
             'start_date' => $this->day($project->start_date),

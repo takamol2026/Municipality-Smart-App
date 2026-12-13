@@ -26,7 +26,7 @@ return [
     'in_progress' => 'در حال کار',
     'completed' => 'تمام شده',
     'not_started' => 'هنوز شروع نشده',
-    'cancelled' => 'کنسل شده ها',
+    'cancelled' => 'لغو شده',
     'benefits' => 'مزایا',
     'benefits_placeholder' => 'مزایای پروژه را وارد کنید',
     'image' => 'پوستر',

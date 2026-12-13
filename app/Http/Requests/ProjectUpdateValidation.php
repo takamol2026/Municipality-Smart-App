@@ -37,7 +37,7 @@ class ProjectUpdateValidation extends FormRequest
             'project_type' => ['nullable', 'string', 'max:255'],
             'bidding_method' => ['nullable', 'string', 'max:255'],
             'contractor_name' => ['nullable', 'string', 'max:255'],
-            'contract_price' => ['nullable', 'integer', 'min:0'],
+            'contract_price' => ['nullable', 'numeric', 'min:0', 'decimal:0,2'],
             'contract_duration' => ['nullable', 'string', 'max:255'],
             'benefits' => ['nullable', 'string'],
             'start_date' => ['nullable', 'date'],

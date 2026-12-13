@@ -197,7 +197,7 @@
                                             <dd class="col-sm-9">{{ $project->contractor_name ?: '—' }}</dd>
 
                                             <dt class="col-sm-3">{{ __('projects.contract_price') }}</dt>
-                                            <dd class="col-sm-9">{{ $project->contract_price !== null ? number_format($project->contract_price) : '—' }}</dd>
+                                            <dd class="col-sm-9">{{ $project->contract_price !== null ? number_format((float) $project->contract_price, 2) : '—' }}</dd>
 
                                             <dt class="col-sm-3">{{ __('projects.contract_duration') }}</dt>
                                             <dd class="col-sm-9">{{ $project->contract_duration ?: '—' }}</dd>

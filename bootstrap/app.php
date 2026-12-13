@@ -34,7 +34,9 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->render(function (PostTooLargeException $exception, Request $request) {
-            $message = __('planning.upload_too_large');
+            $message = $request->routeIs('backups.upload')
+                ? __('backups.file_max')
+                : __('planning.upload_too_large');
 
             if ($request->expectsJson()) {
                 return response()->json(['message' => $message], 413);

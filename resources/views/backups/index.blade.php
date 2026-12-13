@@ -49,7 +49,7 @@
                     @endallows
                     <hr>
                     @allows('backups', 'create')
-                    <form action="{{ route('backups.upload') }}" method="POST" enctype="multipart/form-data">
+                    <form action="{{ route('backups.upload') }}" method="POST" enctype="multipart/form-data" id="backup-upload-form" data-max-bytes="{{ $uploadMax }}" data-uploading="{{ __('backups.uploading') }}" data-checking="{{ __('backups.checking') }}" data-failed="{{ __('backups.upload_failed') }}" data-too-large="{{ __('backups.file_max') }}">
                         @csrf
                         <label for="file" class="form-label">{{ __('backups.upload') }}</label>
                         <p class="text-muted">{{ __('backups.upload_help') }}</p>
@@ -58,7 +58,14 @@
                         @error('file')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
-                        <button type="submit" class="btn btn-danger mt-3">{{ __('backups.upload') }}</button>
+                        <div id="backup-upload-progress" class="mt-3 d-none">
+                            <div class="progress" style="height: 1.25rem;">
+                                <div id="backup-upload-bar" class="progress-bar" role="progressbar" style="width: 0%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</div>
+                            </div>
+                            <div id="backup-upload-status" class="small text-muted mt-2"></div>
+                        </div>
+                        <div id="backup-upload-error" class="text-danger small mt-2 d-none"></div>
+                        <button type="submit" class="btn btn-danger mt-3" id="backup-upload-button">{{ __('backups.upload') }}</button>
                     </form>
                     @endallows
                 </div>
@@ -118,3 +125,90 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+    <script>
+        document.getElementById('backup-upload-form')?.addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const form = event.currentTarget;
+            const input = form.querySelector('input[name="file"]');
+            const file = input?.files?.[0];
+            const button = document.getElementById('backup-upload-button');
+            const progress = document.getElementById('backup-upload-progress');
+            const bar = document.getElementById('backup-upload-bar');
+            const status = document.getElementById('backup-upload-status');
+            const error = document.getElementById('backup-upload-error');
+            const maxBytes = Number(form.dataset.maxBytes || 0);
+
+            error.classList.add('d-none');
+            error.textContent = '';
+
+            if (!file) {
+                return;
+            }
+
+            if (maxBytes > 0 && file.size > maxBytes) {
+                error.textContent = form.dataset.tooLarge;
+                error.classList.remove('d-none');
+                return;
+            }
+
+            const data = new FormData(form);
+            const request = new XMLHttpRequest();
+            request.open('POST', form.action);
+            request.setRequestHeader('Accept', 'application/json');
+            request.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+
+            const showProgress = function (percent, label) {
+                progress.classList.remove('d-none');
+                bar.style.width = percent + '%';
+                bar.setAttribute('aria-valuenow', String(percent));
+                bar.textContent = percent + '%';
+                status.textContent = label;
+            };
+
+            button.disabled = true;
+            showProgress(0, form.dataset.uploading);
+
+            request.upload.addEventListener('progress', function (uploadEvent) {
+                if (!uploadEvent.lengthComputable || uploadEvent.total === 0) {
+                    return;
+                }
+
+                showProgress(Math.min(99, Math.round((uploadEvent.loaded / uploadEvent.total) * 100)), form.dataset.uploading);
+            });
+
+            request.upload.addEventListener('load', function () {
+                showProgress(100, form.dataset.checking);
+            });
+
+            request.addEventListener('load', function () {
+                let body = {};
+
+                try {
+                    body = JSON.parse(request.responseText);
+                } catch (parseError) {
+                    body = {};
+                }
+
+                if (request.status >= 200 && request.status < 300 && body.redirect) {
+                    window.location = body.redirect;
+                    return;
+                }
+
+                button.disabled = false;
+                error.textContent = body.errors?.file?.[0] || body.message || form.dataset.failed;
+                error.classList.remove('d-none');
+            });
+
+            request.addEventListener('error', function () {
+                button.disabled = false;
+                error.textContent = form.dataset.failed;
+                error.classList.remove('d-none');
+            });
+
+            request.send(data);
+        });
+    </script>
+@endpush

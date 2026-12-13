@@ -6,6 +6,7 @@ use App\Http\Requests\BackupRestoreApproveRequest;
 use App\Http\Requests\BackupRestoreConfirmRequest;
 use App\Http\Requests\BackupRestorePrepareRequest;
 use App\Services\BackupManager;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -41,8 +42,10 @@ class BackupController extends Controller
         return redirect()->route('backups.index')->with('success', __('backups.created'));
     }
 
-    public function upload(Request $request): RedirectResponse
+    public function upload(Request $request): JsonResponse|RedirectResponse
     {
+        set_time_limit(0);
+
         $maxKb = max(1, (int) floor($this->backups->uploadLimitBytes() / 1024));
         $request->validate([
             'file' => ['required', 'file', 'max:'.$maxKb],
@@ -56,11 +59,22 @@ class BackupController extends Controller
         } catch (RuntimeException $exception) {
             report($exception);
 
+            if ($request->expectsJson()) {
+                return response()->json(['message' => $exception->getMessage()], 422);
+            }
+
             return redirect()->route('backups.index')->with('error', $exception->getMessage());
         }
 
+        $redirect = route('backups.restore', $name);
+        session()->flash('success', __('backups.uploaded'));
+
+        if ($request->expectsJson()) {
+            return response()->json(['redirect' => $redirect]);
+        }
+
         return redirect()
-            ->route('backups.restore', $name)
+            ->to($redirect)
             ->with('success', __('backups.uploaded'));
     }
 
